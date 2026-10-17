@@ -15,6 +15,7 @@ const CATEGORY_IMAGES: Record<ProductCategory, string> = {
   fleurs: "/images/categories/fleurs.jpg",
   resines: "/images/categories/resines.jpg",
   vapes: "/images/categories/vapes.jpg",
+  "effets-puissants": "/images/categories/effets-puissants.jpg",
   accessoires: "/images/categories/accessoires.jpg",
 };
 

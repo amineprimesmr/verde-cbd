@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ShopProductCard } from "@/components/shop/shop-product-card";
+import { ShopFamilyCard, familyKey } from "@/components/shop/shop-family-card";
 import { ShopFilterDrawer } from "@/components/shop/shop-filter-drawer";
 import { ActiveSearchChip, CategoryPills, ShopFilters } from "@/components/shop/shop-filters";
 import type { ShopQuery } from "@/components/shop/shop-query";
@@ -44,6 +44,16 @@ export function ShopCatalog({
     : activeCat?.description ??
       "Fleurs, résines, pre-rolls et accessoires CBD, de 1 à 10 g.";
 
+  // Un produit = une carte : les formats (1 g, 3 g…) sont choisis sur la carte.
+  const families = useMemo(() => {
+    const map = new Map<string, Product[]>();
+    for (const p of products) {
+      const k = familyKey(p);
+      map.set(k, [...(map.get(k) ?? []), p]);
+    }
+    return [...map.values()];
+  }, [products]);
+
   // Clé de liste : relance l'animation d'apparition à chaque changement de filtre.
   const listKey = `${activeCategory ?? "all"}-${activeSubcategory ?? ""}-${query ?? ""}-${sort ?? ""}`;
 
@@ -61,7 +71,7 @@ export function ShopCatalog({
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <ActiveSearchChip current={current} />
             <span className="text-[13px] text-muted-foreground lg:hidden" aria-live="polite">
-              {products.length} produit{products.length !== 1 ? "s" : ""}
+              {families.length} produit{families.length !== 1 ? "s" : ""}
             </span>
           </div>
         )}
@@ -69,10 +79,10 @@ export function ShopCatalog({
 
       <div className="container-x space-y-6">
         <CategoryPills categories={categories} vapeSubcategories={vapeSubcategories} current={current} />
-        <ShopFilters current={current} resultCount={products.length} />
+        <ShopFilters current={current} resultCount={families.length} />
         {!query && (
           <p className="text-[13px] text-muted-foreground lg:hidden" aria-live="polite">
-            {products.length} produit{products.length !== 1 ? "s" : ""}
+            {families.length} produit{families.length !== 1 ? "s" : ""}
           </p>
         )}
       </div>
@@ -96,16 +106,16 @@ export function ShopCatalog({
         ) : (
           <ul
             key={listKey}
-            className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 lg:gap-y-14 xl:grid-cols-4"
+            className="grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-5 sm:gap-y-6 md:grid-cols-3 xl:grid-cols-4"
           >
-            {products.map((product, i) => (
+            {families.map((variants, i) => (
               <motion.li
-                key={product.id}
+                key={variants[0].id}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: Math.min(i, 8) * 0.04, ease }}
               >
-                <ShopProductCard product={product} priority={i < 2} />
+                <ShopFamilyCard variants={variants} priority={i < 2} />
               </motion.li>
             ))}
           </ul>

@@ -2,6 +2,7 @@ export type ProductCategory =
   | "fleurs"
   | "resines"
   | "vapes"
+  | "effets-puissants"
   | "accessoires";
 
 export type VapeSubcategory =
@@ -147,9 +148,10 @@ export interface ShippingRate {
 }
 
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {
-  fleurs: "Fleurs & Pre-rolls",
+  fleurs: "Fleurs CBD",
   resines: "Résines",
   vapes: "Vapes & E-liquides",
+  "effets-puissants": "Effets puissants",
   accessoires: "Accessoires",
 };
 

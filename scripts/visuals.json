@@ -1,0 +1,212 @@
+[
+ {
+  "file": "fleur-white-widow",
+  "name": "White Widow",
+  "kind": "Fleur CBD",
+  "sub": "CBD 11 %",
+  "aroma": "Végétal, terreux, boisé"
+ },
+ {
+  "file": "fleur-strawberry",
+  "name": "Strawberry",
+  "kind": "Fleur CBD",
+  "sub": "CBD 11 %",
+  "aroma": "Fraise, fruits rouges, notes sucrées"
+ },
+ {
+  "file": "fleur-lemon-skunk",
+  "name": "Lemon Skunk",
+  "kind": "Fleur CBD",
+  "sub": "CBD 11 %",
+  "aroma": "Citron, agrumes, notes végétales"
+ },
+ {
+  "file": "fleur-amnesia-haze-indoor",
+  "name": "Amnesia Haze Indoor Hydro",
+  "kind": "Fleur CBD",
+  "sub": "CBD 11 %",
+  "aroma": "Citronné, frais, épicé"
+ },
+ {
+  "file": "fleur-charlottes-angels",
+  "name": "Charlotte's Angels Indoor Hydro",
+  "kind": "Fleur CBD",
+  "sub": "CBD 15 %",
+  "aroma": "Herbacé, boisé, terreux"
+ },
+ {
+  "file": "fleur-super-skunk-boostee",
+  "name": "Super Skunk Boostée",
+  "kind": "Fleur CBD",
+  "sub": "CBD 22 %",
+  "aroma": "Terreux, musqué, épicé"
+ },
+ {
+  "file": "fleur-super-lemon-boostee",
+  "name": "Super Lemon Boostée",
+  "kind": "Fleur CBD",
+  "sub": "CBD 23 %",
+  "aroma": "Citronné, acidulé, végétal"
+ },
+ {
+  "file": "fleur-lemon-high-vibes",
+  "name": "Lemon — High Vibes",
+  "kind": "Fleur CBD",
+  "sub": "Effets puissants",
+  "aroma": "Citronné, frais, zesté"
+ },
+ {
+  "file": "fleur-skittles-high-mode",
+  "name": "Skittles — High Mode",
+  "kind": "Fleur CBD",
+  "sub": "Effets puissants",
+  "aroma": "Fruité, sucré, acidulé"
+ },
+ {
+  "file": "fleur-critical-high-mode",
+  "name": "Critical — High Mode",
+  "kind": "Fleur CBD",
+  "sub": "Effets puissants",
+  "aroma": "Terreux, boisé, épicé"
+ },
+ {
+  "file": "fleur-amnesia-high-mode",
+  "name": "Amnesia — High Mode",
+  "kind": "Fleur CBD",
+  "sub": "Effets puissants",
+  "aroma": "Citronné, frais, épicé"
+ },
+ {
+  "file": "fleur-bubble-no-limit",
+  "name": "Bubble — No Limit",
+  "kind": "Fleur CBD",
+  "sub": "Effets puissants",
+  "aroma": "Sucré, fruité, bonbon"
+ },
+ {
+  "file": "fleur-cookie-no-limit",
+  "name": "Cookie — No Limit",
+  "kind": "Fleur CBD",
+  "sub": "Effets puissants",
+  "aroma": "Biscuité, sucré, terreux"
+ },
+ {
+  "file": "fleur-caviar-haze",
+  "name": "Caviar Haze",
+  "kind": "Fleur CBD",
+  "sub": "Effets puissants",
+  "aroma": "Frais, végétal, citronné"
+ },
+ {
+  "file": "resine-libanais-rouge",
+  "name": "Résine Libanais Rouge",
+  "kind": "Résine CBD",
+  "sub": "",
+  "aroma": "Résine pressée main"
+ },
+ {
+  "file": "resine-marocaine-ounas-edin",
+  "name": "Résine Marocaine Ounas Edin",
+  "kind": "Résine CBD",
+  "sub": "",
+  "aroma": "Terreux, végétal, boisé"
+ },
+ {
+  "file": "resine-moonrock-green",
+  "name": "Moonrock Green",
+  "kind": "Résine CBD",
+  "sub": "CBD 50 %",
+  "aroma": "Fruité, sucré, végétal"
+ },
+ {
+  "file": "resine-aya-high-vibes",
+  "name": "Résine AYA — High Vibes",
+  "kind": "Résine CBD",
+  "sub": "Effets puissants",
+  "aroma": "Texture mousseuse"
+ },
+ {
+  "file": "resine-marocain-high-vibes",
+  "name": "Résine Marocain — High Vibes",
+  "kind": "Résine CBD",
+  "sub": "Effets puissants",
+  "aroma": "Texture grasse et malléable"
+ },
+ {
+  "file": "resine-bubble-alien-high-mode",
+  "name": "Résine Bubble Alien — High Mode",
+  "kind": "Résine CBD",
+  "sub": "Effets puissants",
+  "aroma": "Texture grasse et souple"
+ },
+ {
+  "file": "pre-roll-jack-herer",
+  "name": "Pre-roll Jack Herer",
+  "kind": "Pre-roll",
+  "sub": "Effets puissants",
+  "aroma": "Pre-roll effets puissants"
+ },
+ {
+  "file": "pre-roll-skittles",
+  "name": "Pre-roll Skittles",
+  "kind": "Pre-roll",
+  "sub": "Effets puissants",
+  "aroma": "Pre-roll effets puissants"
+ },
+ {
+  "file": "grinder-champs-high",
+  "name": "Grinder Champs High",
+  "kind": "Accessoire",
+  "sub": "",
+  "aroma": "Broyage homogène, format robuste"
+ },
+ {
+  "file": "feuilles-slim",
+  "name": "Feuilles slim",
+  "kind": "Accessoire",
+  "sub": "",
+  "aroma": "Carnet de feuilles slim"
+ },
+ {
+  "file": "feuilles-slim-carton",
+  "name": "Feuilles slim avec carton",
+  "kind": "Accessoire",
+  "sub": "",
+  "aroma": "Feuilles slim + filtres carton"
+ },
+ {
+  "file": "briquet",
+  "name": "Briquet",
+  "kind": "Accessoire",
+  "sub": "",
+  "aroma": "Briquet"
+ },
+ {
+  "file": "cleaner-klean-shit",
+  "name": "Cleaner Klean Shit",
+  "kind": "Accessoire",
+  "sub": "",
+  "aroma": "Spray bouche goût fraise · 400 sprays"
+ },
+ {
+  "file": "vaporisateur-vova-volks",
+  "name": "Vaporisateur VOVA Volks Black Leather",
+  "kind": "Accessoire",
+  "sub": "",
+  "aroma": "Vaporisateur herbes sèches · 190 / 220 °C"
+ },
+ {
+  "file": "filtres-charbon-actif",
+  "name": "Filtres charbon actif (boîte de 50)",
+  "kind": "Accessoire",
+  "sub": "",
+  "aroma": "Boîte de 50 filtres avec embout rigide"
+ },
+ {
+  "file": "envoutante-mijane",
+  "name": "L'Envoûtante — Mijane",
+  "kind": "Accessoire",
+  "sub": "",
+  "aroma": "Mélange à rouler sans tabac ni nicotine"
+ }
+]
