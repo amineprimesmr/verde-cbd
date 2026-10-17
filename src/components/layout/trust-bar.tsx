@@ -13,8 +13,8 @@ const TRUST_ITEMS = [
   },
   {
     icon: Truck,
-    title: "Express en 48\u00a0h",
-    desc: "Expédié sous 24\u00a0h ouvrées, colis neutre et discret",
+    title: "Colissimo 4,90\u00a0€",
+    desc: "Offert dès 70\u00a0€, colis neutre et discret",
   },
   {
     icon: Lock,

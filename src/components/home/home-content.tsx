@@ -29,7 +29,7 @@ const HOME_FAQ = [
   },
   {
     q: "Sous quel délai vais-je recevoir ma commande ?",
-    a: "Les commandes payées avant 14 h sont expédiées le jour même (jours ouvrés). Comptez 24 à 48 h en Colissimo Express, 3 à 5 jours ouvrés en standard ou en point relais — toujours dans un colis neutre.",
+    a: "Les commandes payées avant 14 h sont expédiées le jour même (jours ouvrés). Comptez 48 à 72 h en Colissimo (4,90 €, offert dès 70 €) — toujours dans un colis neutre.",
   },
   {
     q: "Où trouver les analyses de laboratoire ?",

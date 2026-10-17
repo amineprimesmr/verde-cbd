@@ -7,7 +7,7 @@ import { formatPrice } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Livraison",
   description:
-    "Modes, tarifs et délais de livraison CBD en France métropolitaine. Livraison offerte dès 80 € d'achat, colis discret.",
+    "Modes, tarifs et délais de livraison CBD en France métropolitaine. Livraison offerte dès 70 € d'achat, colis discret.",
 };
 
 const INFOS = [

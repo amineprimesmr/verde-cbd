@@ -33,8 +33,8 @@ export default function CGVPage() {
       <h2>Article 4 — Livraison</h2>
       <p>
         Les commandes sont expédiées sous 24 à 48h ouvrées après confirmation du
-        paiement. Les délais de livraison varient selon le mode choisi (Colissimo,
-        Mondial Relay). La livraison est gratuite à partir de 80€ d&apos;achat.
+        paiement. Les colis sont expédiés en Colissimo (4,90 € TTC).
+        La livraison est gratuite à partir de 70 € d&apos;achat.
         CBD livre exclusivement en France métropolitaine.
       </p>
 

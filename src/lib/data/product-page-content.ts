@@ -1,7 +1,7 @@
 import type { Product, ProductCategory } from "@/types";
 
 export function getProductBenefits(category: ProductCategory, isFlower = false) {
-  if (isFlower) return [{ emoji: "🌿", label: "Fleurs de chanvre" }, { emoji: "📦", label: "Sachet refermable" }, { emoji: "⚖️", label: "Formats 3, 5 et 10 g" }, { emoji: "🔎", label: "Informations du lot" }];
+  if (isFlower) return [{ emoji: "🌿", label: "Fleurs de chanvre" }, { emoji: "📦", label: "Sachet refermable" }, { emoji: "⚖️", label: "Formats 1 à 10 g" }, { emoji: "🔎", label: "Informations du lot" }];
   const common = [
     { emoji: "🌿", label: "Chanvre naturel" },
     { emoji: "🔬", label: "Informations de composition" },
@@ -65,7 +65,7 @@ export function getProductFaqs(category: ProductCategory, isFlower = false) {
     },
   ];
 
-  if (isFlower) return [{ q: "Comment choisir le format de mes fleurs ?", a: "Les formats 3, 5 et 10 g correspondent au poids net du sachet. Sélectionnez le format sur cette fiche, puis le nombre de sachets souhaité. Conservez les fleurs au sec et à l'abri de la lumière." }, ...base];
+  if (isFlower) return [{ q: "Comment choisir le format de mes fleurs ?", a: "Les formats 1, 3, 5 et 10 g correspondent au poids net du sachet. Sélectionnez le format sur cette fiche, puis le nombre de sachets souhaité. Conservez les fleurs au sec et à l'abri de la lumière." }, ...base];
   if (category === "fleurs") {
     return [
       {
@@ -147,10 +147,11 @@ export function getScientificQuote(category: ProductCategory) {
   return "Le CBD, extrait du chanvre, est légal en France dès lors que le taux de THC est inférieur à 0,3 % — ce que nous vérifions en laboratoire pour chaque lot.";
 }
 
-export function getPackOptions(priceCents: number, compareCents: number | null) {
+export function getPackOptions(priceCents: number, compareCents: number | null, weighted = false) {
   const unit = priceCents;
   const compare = compareCents ?? unit;
-  return [
+  // Produits au poids : la dégressivité est déjà dans les formats 1/3/5/10 g.
+  const packs = [
     {
       id: "1",
       label: "1 unité",
@@ -176,6 +177,7 @@ export function getPackOptions(priceCents: number, compareCents: number | null) 
       discount: 15,
     },
   ];
+  return weighted ? packs.slice(0, 1) : packs;
 }
 
 export function getAccordionSections(product: Product) {
@@ -207,7 +209,7 @@ export function getAccordionSections(product: Product) {
       id: "livraison",
       title: "Livraison et Garantie",
       content:
-        "Expédition sous 24h ouvrées. Livraison offerte dès 80€ d'achat en France métropolitaine. Retours acceptés sous 14 jours pour les produits non ouverts.",
+        "Expédition sous 24h ouvrées. Livraison offerte dès 70 € d'achat en France métropolitaine. Retours acceptés sous 14 jours pour les produits non ouverts.",
     },
   ];
 }

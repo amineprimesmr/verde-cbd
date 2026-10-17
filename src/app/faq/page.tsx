@@ -48,7 +48,7 @@ const FAQ_GROUPS = [
     items: [
       {
         q: "Livrez-vous partout en France ?",
-        a: "Nous livrons en France métropolitaine uniquement. La livraison est offerte dès 80 € d'achat.",
+        a: "Nous livrons en France métropolitaine uniquement. La livraison est offerte dès 70 € d'achat.",
       },
       {
         q: "Le colis est-il discret ?",

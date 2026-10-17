@@ -62,8 +62,8 @@ export function ProductDetail({ product, relatedProducts, variants = [] }: Produ
   }, [relatedProducts, catalog, product.id, product.category]);
 
   const packs = useMemo(
-    () => getPackOptions(product.price_cents, product.compare_at_price_cents),
-    [product.price_cents, product.compare_at_price_cents]
+    () => getPackOptions(product.price_cents, product.compare_at_price_cents, !!product.weight_grams),
+    [product.price_cents, product.compare_at_price_cents, product.weight_grams]
   );
 
   const [selectedPack, setSelectedPack] = useState<PackOption>(packs[0]);

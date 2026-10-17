@@ -9,7 +9,6 @@ const COLUMNS = [
     links: [
       { href: "/boutique?category=fleurs", label: "Pre-rolls CBD" },
       { href: "/boutique?category=resines", label: "Résines" },
-      { href: "/boutique?category=vapes", label: "Vapes & E-liquides" },
       { href: "/boutique?category=accessoires", label: "Accessoires" },
       { href: "/boutique", label: "Tous les produits" },
     ],

@@ -13,7 +13,6 @@ const NAV_LINKS = [
   { href: "/boutique", label: "Tout voir" },
   { href: "/boutique?category=fleurs", label: "Fleurs & Pre-rolls" },
   { href: "/boutique?category=resines", label: "Résines" },
-  { href: "/boutique?category=vapes", label: "Vapes" },
   { href: "/boutique?category=accessoires", label: "Accessoires" },
 ];
 
