@@ -60,8 +60,8 @@ export function getProductFaqs(category: ProductCategory, isFlower = false) {
       a: "Réservé aux personnes majeures (+18 ans). Déconseillé aux femmes enceintes ou allaitantes sans avis médical.",
     },
     {
-      q: "Où trouver le certificat d'analyse ?",
-      a: "Le certificat d'analyse (COA) du lot en vente est disponible sur demande par e-mail, et en téléchargement sur la fiche produit lorsqu'il est indiqué.",
+      q: "Le produit est-il légal ?",
+      a: "Oui. Nos produits contiennent un taux de THC total inférieur ou égal à 0,3 %, conformément à la réglementation française. Ils sont réservés aux personnes majeures.",
     },
   ];
 
@@ -144,7 +144,7 @@ export function getScientificQuote(category: ProductCategory) {
   if (category === "vapes") {
     return "La vaporisation du CBD se fait sans combustion : pas de fumée ni de goudron.";
   }
-  return "Le CBD, extrait du chanvre, est légal en France dès lors que le taux de THC est inférieur à 0,3 % — ce que nous vérifions en laboratoire pour chaque lot.";
+  return "Le CBD, extrait du chanvre, est légal en France dès lors que le taux de THC est inférieur à 0,3 % : c'est le cas de tous nos produits.";
 }
 
 export function getPackOptions(priceCents: number, compareCents: number | null, weighted = false) {
@@ -209,7 +209,7 @@ export function getAccordionSections(product: Product) {
       id: "livraison",
       title: "Livraison et Garantie",
       content:
-        "Expédition sous 24h ouvrées. Livraison offerte dès 70 € d'achat en France métropolitaine. Retours acceptés sous 14 jours pour les produits non ouverts.",
+        "Expédition sous 24h ouvrées. Livraison offerte dès 70 € en France, livraison en Belgique, Suisse et Luxembourg. Retours acceptés sous 14 jours pour les produits non ouverts.",
     },
   ];
 }
@@ -220,12 +220,12 @@ export function getBrutalistAccordions(product: Product) {
       id: "why",
       title: "Pourquoi choisir CBD ?",
       content:
-        "Sélection rigoureuse, traçabilité complète, certificats COA pour chaque lot, THC < 0,3% conforme à la législation française. Une qualité premium accessible.",
+        "Sélection rigoureuse, formats au gramme avec prix dégressif, THC < 0,3 % conforme à la législation française. Une qualité premium accessible.",
     },
     {
       id: "compare",
       title: "Tableau comparatif",
-      content: `CBD vs marché : analyses laboratoire systématiques ✓ | THC < 0,3% certifié ✓ | Origine UE traçable ✓ | Service client réactif ✓ | Prix justes ✓`,
+      content: `Impact Flower : formats de 1 à 10 g ✓ | THC < 0,3 % ✓ | Expédition sous 24 h ✓ | Colis discret ✓ | Prix dégressifs ✓`,
     },
   ];
 }

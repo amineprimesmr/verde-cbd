@@ -6,7 +6,7 @@ import { PageIntro } from "@/components/layout/page-intro";
 export const metadata: Metadata = {
   title: "Questions fréquentes",
   description:
-    "Légalité du CBD, analyses, paiement, livraison et retours : toutes les réponses aux questions fréquentes sur CBD.",
+    "Légalité du CBD, paiement, livraison et retours : toutes les réponses aux questions fréquentes sur Impact Flower.",
 };
 
 const FAQ_GROUPS = [
@@ -23,8 +23,8 @@ const FAQ_GROUPS = [
         a: "Non. Le CBD n'est pas psychoactif. Nos produits contiennent moins de 0,3 % de THC, un taux bien trop faible pour produire un effet psychotrope.",
       },
       {
-        q: "Comment puis-je vérifier la qualité ?",
-        a: "Chaque lot est analysé par un laboratoire indépendant. Les certificats d'analyse (COA) sont disponibles sur les fiches produits ou sur demande.",
+        q: "Comment choisir mon format ?",
+        a: "Chaque fleur et résine existe en 1, 3, 5 et 10 g (1, 5 et 10 g pour certaines résines). Plus le format est grand, plus le prix au gramme baisse.",
       },
     ],
   },
@@ -47,8 +47,8 @@ const FAQ_GROUPS = [
     title: "Livraison",
     items: [
       {
-        q: "Livrez-vous partout en France ?",
-        a: "Nous livrons en France métropolitaine uniquement. La livraison est offerte dès 70 € d'achat.",
+        q: "Où livrez-vous ?",
+        a: "En France métropolitaine (4,90 €, offert dès 70 € d'achat), en Belgique et au Luxembourg (9,90 €) et en Suisse (14,90 €, droits de douane éventuels à la charge du destinataire).",
       },
       {
         q: "Le colis est-il discret ?",

@@ -22,7 +22,7 @@ const CATEGORY_IMAGES: Record<ProductCategory, string> = {
 const HOME_FAQ = [
   {
     q: "Le CBD est-il légal en France ?",
-    a: "Oui. Les produits à base de CBD sont autorisés en France dès lors que leur taux de THC total est inférieur ou égal à 0,3 %. Tous nos produits respectent ce seuil et sont accompagnés d'une analyse de laboratoire.",
+    a: "Oui. Les produits à base de CBD sont autorisés en France dès lors que leur taux de THC total est inférieur ou égal à 0,3 %. Tous nos produits respectent ce seuil.",
   },
   {
     q: "Le CBD fait-il planer ?",
@@ -33,8 +33,8 @@ const HOME_FAQ = [
     a: "Les commandes payées avant 14 h sont expédiées le jour même (jours ouvrés). Comptez 48 à 72 h en Colissimo (4,90 €, offert dès 70 €) — toujours dans un colis neutre.",
   },
   {
-    q: "Où trouver les analyses de laboratoire ?",
-    a: "Les certificats de lot sont affichés sur les fiches lorsqu’ils ont été fournis. Cette version de démonstration ne contient pas de certificats fournisseurs.",
+    q: "Dans quels pays livrez-vous ?",
+    a: "En France métropolitaine (Colissimo 4,90 €, offert dès 70 €), en Belgique et au Luxembourg (9,90 €) et en Suisse (14,90 €, droits de douane éventuels à la charge du destinataire).",
   },
 ];
 
@@ -172,13 +172,12 @@ export function HomeContent({ bestSellers, newArrivals, categories }: HomeConten
               <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
                 Impact Flower, c'est une sélection de fleurs et résines CBD pensée pour toute la francophonie. Notre objectif : une
                 sélection lisible, des formats faciles à comparer et des informations
-                de lot accessibles. Cette première collection illustre la gamme
-                envisagée avant la sélection définitive des fournisseurs.
+                claires pour chaque variété.
               </p>
               <dl className="mt-8 grid grid-cols-1 gap-6 border-t border-border pt-8 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
                 {[
-                  { t: "Origine", d: "Chanvre cultivé en Europe, variétés autorisées." },
-                  { t: "Analyses", d: "Documents fournisseurs avant commercialisation." },
+                  { t: "Sélection", d: "Classiques, fleurs boostées et gammes effets puissants." },
+                  { t: "Au gramme", d: "De 1 à 10 g, prix dégressif selon le format." },
                   { t: "Conformité", d: "THC total inférieur à 0,3 %, sans cannabinoïde interdit." },
                 ].map(({ t, d }) => (
                   <div key={t}>
@@ -213,13 +212,13 @@ export function HomeContent({ bestSellers, newArrivals, categories }: HomeConten
         </div>
         <div className="container-x py-20 sm:py-28 lg:py-36">
           <FadeIn className="max-w-xl text-primary-foreground">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-primary-foreground/75">Traçabilité</p>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-primary-foreground/75">Livraison</p>
             <h2 id="lab-title" className="mt-3 font-display text-[2rem] leading-[1.1] sm:text-[2.75rem]">
-              La transparence commence par les informations du lot.
+              Colissimo offert dès 70 €.
             </h2>
             <p className="mt-5 text-[15px] leading-relaxed text-primary-foreground/80">
-              Taux de CBD, de THC, absence de pesticides et de métaux lourds&nbsp;:
-              les certificats d&apos;analyse seront publiés une fois les fournisseurs sélectionnés.
+              Expédition sous 24&nbsp;h ouvrées dans un colis neutre. Livraison en France,
+              Belgique, Suisse et Luxembourg.
             </p>
             <Link
               href="/boutique"

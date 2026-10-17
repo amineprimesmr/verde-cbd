@@ -7,7 +7,7 @@ import { formatPrice } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Livraison",
   description:
-    "Modes, tarifs et délais de livraison CBD en France métropolitaine. Livraison offerte dès 70 € d'achat, colis discret.",
+    "Tarifs et délais de livraison Impact Flower : France, Belgique, Suisse, Luxembourg. Livraison offerte dès 70 € en France, colis discret.",
 };
 
 const INFOS = [
@@ -18,8 +18,8 @@ const INFOS = [
   },
   {
     icon: MapPin,
-    title: "France métropolitaine",
-    text: "Nous livrons exclusivement en France métropolitaine. Les DOM-TOM et l'international ne sont pas desservis pour le moment.",
+    title: "France, Belgique, Suisse, Luxembourg",
+    text: "Belgique et Luxembourg : 9,90 €. Suisse : 14,90 €, droits de douane éventuels à la charge du destinataire. Les DOM-TOM ne sont pas desservis pour le moment.",
   },
   {
     icon: EyeOff,
@@ -29,7 +29,7 @@ const INFOS = [
   {
     icon: Package,
     title: "Produits protégés",
-    text: "Tubes hermétiques et calage soigné : vos produits arrivent intacts et préservés de la lumière.",
+    text: "Sachets hermétiques et calage soigné : vos produits arrivent intacts et préservés de la lumière.",
   },
 ];
 

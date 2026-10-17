@@ -1,4 +1,5 @@
 /** Recalcul serveur du panier — ne jamais importer côté client. */
+import { INTERNATIONAL_RATES, type ShippingCountry } from "@/lib/shipping-countries";
 import type { Product, ShippingRate } from "@/types";
 import { getBestShippingRate } from "@/lib/data/catalog";
 import { getProducts, getShippingRates } from "@/lib/data/products";
@@ -21,7 +22,8 @@ import {
  */
 export async function priceCartOnServer(
   rawItems: unknown,
-  shippingRateId: unknown
+  shippingRateId: unknown,
+  country: ShippingCountry = "FR"
 ): Promise<ServerPricingResult> {
 
   if (!Array.isArray(rawItems) || rawItems.length === 0) {
@@ -128,6 +130,10 @@ export async function priceCartOnServer(
   }
 
   const subtotal = lines.reduce((s, l) => s + l.total_cents, 0);
+  if (country !== "FR") {
+    const intl = INTERNATIONAL_RATES[country];
+    return { ok: true, lines, shippingRate: intl, totals: getOrderTotals(subtotal, intl.price_cents) };
+  }
   const rates = await getShippingRates(subtotal);
   const requested =
     typeof shippingRateId === "string" ? rates.find((r) => r.id === shippingRateId) : undefined;

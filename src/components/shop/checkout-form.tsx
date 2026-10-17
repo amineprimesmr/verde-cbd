@@ -32,6 +32,7 @@ import { CheckoutOrderSummary } from "@/components/shop/checkout-order-summary";
 import { OrderBump } from "@/components/shop/upsell/order-bump";
 import { useCatalog } from "@/components/shop/upsell/use-catalog";
 import { Logo } from "@/components/layout/logo";
+import { INTERNATIONAL_RATES, SHIPPING_COUNTRIES, getCountry, isShippingCountry } from "@/lib/shipping-countries";
 
 const checkoutSchema = z.object({
   email: z.string().trim().email("Saisissez une adresse e-mail valide (ex. nom@exemple.fr)"),
@@ -43,16 +44,14 @@ const checkoutSchema = z.object({
     .min(5, "Saisissez votre adresse (numéro et rue)"),
   shipping_address_line2: z.string().optional(),
   shipping_city: z.string().trim().min(2, "Saisissez votre ville"),
-  shipping_postal_code: z
-    .string()
-    .trim()
-    .regex(/^\d{5}$/, "Le code postal doit contenir 5 chiffres"),
+  shipping_country: z.string(),
+  shipping_postal_code: z.string().trim().min(4, "Saisissez votre code postal").max(10, "Code postal invalide"),
   shipping_phone: z
     .string()
     .trim()
     .regex(
-      /^(?:(?:\+|00)33\s?|0)[1-9](?:[\s.-]?\d{2}){4}$/,
-      "Numéro invalide (ex. 06 12 34 56 78)"
+      /^[+\d][\d\s.-]{8,18}$/,
+      "Numéro invalide (ex. 06 12 34 56 78 ou +32 470 12 34 56)"
     ),
   billing_same_as_shipping: z.boolean(),
   billing_first_name: z.string().optional(),
@@ -66,11 +65,13 @@ const checkoutSchema = z.object({
   age_confirmed: z.literal(true),
   terms_accepted: z.literal(true),
 }).superRefine((data, ctx) => {
+  const country = getCountry(isShippingCountry(data.shipping_country) ? data.shipping_country : "FR");
+  if (!country.postalPattern.test(data.shipping_postal_code)) ctx.addIssue({ code: "custom", path: ["shipping_postal_code"], message: `Code postal invalide (${country.postalHint})` });
   if (data.billing_same_as_shipping) return;
   for (const field of ["billing_first_name", "billing_last_name", "billing_address_line1", "billing_city"] as const) {
     if ((data[field]?.trim().length ?? 0) < 2) ctx.addIssue({ code: "custom", path: [field], message: "Champ de facturation requis" });
   }
-  if (!/^\d{5}$/.test(data.billing_postal_code ?? "")) ctx.addIssue({ code: "custom", path: ["billing_postal_code"], message: "Code postal invalide" });
+  if (!/^(L-?)?\d{4,5}$/i.test(data.billing_postal_code ?? "")) ctx.addIssue({ code: "custom", path: ["billing_postal_code"], message: "Code postal invalide" });
 });
 
 type CheckoutFormValues = z.infer<typeof checkoutSchema>;
@@ -145,7 +146,7 @@ function CardBrandIcons() {
 
 const REASSURANCE = [
   { icon: ShieldCheck, title: "Paiement sécurisé", text: "Chiffré et traité par Mollie" },
-  { icon: Truck, title: "Envoi discret", text: `Offert dès ${formatPrice(FREE_SHIPPING_THRESHOLD)}` },
+  { icon: Truck, title: "Envoi discret", text: `Offert dès ${formatPrice(FREE_SHIPPING_THRESHOLD)} en France` },
   { icon: RotateCcw, title: "14 jours", text: "Pour changer d'avis" },
 ];
 
@@ -165,12 +166,13 @@ export function CheckoutForm({ shippingRates, catalog: initialCatalog, demoMode 
   const errorRef = useRef<HTMLDivElement>(null);
 
   const subtotal = items.reduce((s, i) => s + getLinePriceCents(i.product, i.quantity), 0);
+  const [country, setCountry] = useState<"FR" | "BE" | "LU" | "CH">("FR");
   // Au-delà du seuil tous les modes sont offerts : le tarif « gratuit » dédié ferait doublon.
   const paidRates = shippingRates.filter((r) => r.price_cents > 0 && subtotal >= r.min_order_cents);
-  const visibleRates = paidRates.length ? paidRates : shippingRates;
+  const visibleRates = country !== "FR" ? [INTERNATIONAL_RATES[country]] : paidRates.length ? paidRates : shippingRates;
   const shippingRate =
     visibleRates.find((r) => r.id === selectedShipping) ?? visibleRates[0] ?? shippingRates[0];
-  const shippingCents = getShippingCents(shippingRate, subtotal);
+  const shippingCents = country !== "FR" ? shippingRate.price_cents : getShippingCents(shippingRate, subtotal);
   const totals = getOrderTotals(subtotal, shippingCents);
 
   const {
@@ -184,6 +186,7 @@ export function CheckoutForm({ shippingRates, catalog: initialCatalog, demoMode 
     mode: "onTouched",
     defaultValues: {
       billing_same_as_shipping: true,
+      shipping_country: "FR",
       marketing_opt_in: false,
       sms_updates: false,
       payment_method: "card",
@@ -198,7 +201,7 @@ export function CheckoutForm({ shippingRates, catalog: initialCatalog, demoMode 
   const city = watch("shipping_city");
   const addressLine1 = watch("shipping_address_line1");
   const addressComplete =
-    /^\d{5}$/.test(postalCode ?? "") &&
+    getCountry(country).postalPattern.test(postalCode ?? "") &&
     (city?.trim().length ?? 0) >= 2 &&
     (addressLine1?.trim().length ?? 0) >= 5;
 
@@ -232,6 +235,7 @@ export function CheckoutForm({ shippingRates, catalog: initialCatalog, demoMode 
           shipping_address_line2: data.shipping_address_line2,
           shipping_city: data.shipping_city,
           shipping_postal_code: data.shipping_postal_code,
+          shipping_country: country,
           shipping_phone: data.shipping_phone,
           billing_same_as_shipping: data.billing_same_as_shipping,
           billing_first_name: data.billing_first_name,
@@ -445,12 +449,17 @@ export function CheckoutForm({ shippingRates, catalog: initialCatalog, demoMode 
                 <div className="space-y-3">
                   <div className="relative">
                     <select
-                      disabled
                       className={cn(checkoutInputClass, "appearance-none pr-10 text-foreground")}
-                      defaultValue="FR"
                       aria-label="Pays"
+                      {...register("shipping_country", {
+                        onChange: (e) => {
+                          if (isShippingCountry(e.target.value)) setCountry(e.target.value);
+                        },
+                      })}
                     >
-                      <option value="FR">France métropolitaine</option>
+                      {SHIPPING_COUNTRIES.map((c) => (
+                        <option key={c.code} value={c.code}>{c.label}</option>
+                      ))}
                     </select>
                     <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   </div>
@@ -540,7 +549,7 @@ export function CheckoutForm({ shippingRates, catalog: initialCatalog, demoMode 
                 ) : (
                   <div className="space-y-2" role="radiogroup" aria-label="Mode d'expédition">
                     {visibleRates.map((rate) => {
-                      const price = getShippingCents(rate, subtotal);
+                      const price = country !== "FR" ? rate.price_cents : getShippingCents(rate, subtotal);
                       const selected = shippingRate?.id === rate.id;
                       return (
                         <label
@@ -578,7 +587,7 @@ export function CheckoutForm({ shippingRates, catalog: initialCatalog, demoMode 
                         </label>
                       );
                     })}
-                    {subtotal < FREE_SHIPPING_THRESHOLD && (
+                    {country === "FR" && subtotal < FREE_SHIPPING_THRESHOLD && (
                       <p className="pt-1 text-[12px] text-muted-foreground">
                         Livraison offerte dès {formatPrice(FREE_SHIPPING_THRESHOLD)} — plus que{" "}
                         <strong className="text-foreground">

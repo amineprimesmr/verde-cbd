@@ -16,6 +16,7 @@ export const DEV_CHECKOUT_DEFAULTS = {
   shipping_address_line2: "",
   shipping_city: "Paris",
   shipping_postal_code: "75001",
+  shipping_country: "FR",
   shipping_phone: "0601020304",
   billing_same_as_shipping: true,
   customer_notes: "Commande de test — mode développement",

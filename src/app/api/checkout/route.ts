@@ -3,6 +3,7 @@ import { cancelOrder, getCurrentUserId, persistOrder } from "@/app/api/checkout/
 import { getMollie } from "@/lib/mollie";
 import { generateOrderNumber } from "@/lib/utils";
 import { priceCartOnServer } from "@/lib/pricing-server";
+import { isShippingCountry } from "@/lib/shipping-countries";
 import { validateCheckoutContact } from "@/app/api/checkout/validation";
 import { sendOrderConfirmationEmail } from "@/lib/emails";
 import { createOrderAccessToken } from "@/lib/order-access";
@@ -34,6 +35,7 @@ export async function POST(request: Request) {
       payment_method,
       items,
       shipping_rate_id,
+      shipping_country: rawCountry,
     } = body as {
       email: string;
       shipping_first_name: string;
@@ -53,7 +55,9 @@ export async function POST(request: Request) {
       payment_method: "card" | "bank_transfer";
       items: unknown;
       shipping_rate_id?: string;
+      shipping_country?: string;
     };
+    const country = isShippingCountry(rawCountry) ? rawCountry : "FR";
 
     const invalid = validateCheckoutContact(body);
     if (invalid) {
@@ -73,7 +77,7 @@ export async function POST(request: Request) {
     }
 
     // Prix, stock et livraison recalculés côté serveur — jamais ceux du client.
-    const pricing = await priceCartOnServer(items, shipping_rate_id);
+    const pricing = await priceCartOnServer(items, shipping_rate_id, country);
     if (!pricing.ok) {
       return NextResponse.json(
         { error: pricing.error, code: "CART_INVALID", issues: pricing.issues, products: pricing.products },
@@ -105,7 +109,7 @@ export async function POST(request: Request) {
       shipping_address_line2: shipping_address_line2 || null,
       shipping_city,
       shipping_postal_code,
-      shipping_country: "FR",
+      shipping_country: country,
       shipping_phone,
       billing_first_name: billing_same_as_shipping
         ? shipping_first_name
@@ -123,7 +127,7 @@ export async function POST(request: Request) {
       billing_postal_code: billing_same_as_shipping
         ? shipping_postal_code
         : billing_postal_code!,
-      billing_country: "FR",
+      billing_country: country,
       customer_email: email,
       customer_notes: customer_notes || null,
       tracking_number: null,

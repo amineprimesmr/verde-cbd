@@ -18,7 +18,7 @@ export default function CGVPage() {
       <p>
         Les produits proposés sont des produits à base de chanvre (CBD) conformes
         à la réglementation française. Le taux de THC de chaque produit est
-        inférieur ou égal à 0,3%. Des certificats d&apos;analyse (COA) sont
+        inférieur ou égal à 0,3%. Les caractéristiques de chaque produit sont
         disponibles sur demande ou téléchargeables depuis les fiches produits.
       </p>
 
@@ -35,7 +35,7 @@ export default function CGVPage() {
         Les commandes sont expédiées sous 24 à 48h ouvrées après confirmation du
         paiement. Les colis sont expédiés en Colissimo (4,90 € TTC).
         La livraison est gratuite à partir de 70 € d&apos;achat.
-        Impact Flower livre exclusivement en France métropolitaine.
+        Impact Flower livre en France métropolitaine, en Belgique, au Luxembourg et en Suisse. Pour la Suisse, les éventuels droits et taxes d&apos;importation sont à la charge du destinataire.
       </p>
 
       <h2>Article 5 — Droit de rétractation</h2>
@@ -66,7 +66,7 @@ export default function CGVPage() {
       <h2>Article 8 — Litiges</h2>
       <p>
         En cas de litige, une solution amiable sera recherchée. À défaut, les
-        tribunaux de Paris seront compétents. Le client peut recourir à un
+        tribunaux de Rennes seront compétents. Le client peut recourir à un
         médiateur de la consommation.
       </p>
     </LegalLayout>

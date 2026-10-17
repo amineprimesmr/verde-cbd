@@ -8,24 +8,24 @@ import { TrustBar } from "@/components/layout/trust-bar";
 export const metadata: Metadata = {
   title: "Notre histoire",
   description:
-    "CBD sélectionne du CBD premium auprès de producteurs européens, analysé en laboratoire indépendant et conforme à la loi française.",
+    "Impact Flower sélectionne des fleurs et résines CBD premium, de 1 à 10 g, livrées en France, Belgique, Suisse et Luxembourg.",
 };
 
 const PILLARS = [
   {
     n: "01",
     title: "Sélection",
-    text: "Nous préparons une sélection de variétés classiques. Les producteurs et les informations de chaque lot seront renseignés avant la commercialisation.",
+    text: "Des classiques comme White Widow ou Amnesia, des fleurs boostées et nos gammes High Vibes, High Mode et No Limit : chaque référence est choisie pour son profil aromatique.",
   },
   {
     n: "02",
-    title: "Analyse",
-    text: "Nous exigeons un certificat d'analyse (COA) d'un laboratoire indépendant pour chaque lot : taux de cannabinoïdes, pesticides, métaux lourds.",
+    title: "Au gramme",
+    text: "Chaque produit est disponible en plusieurs formats, avec un prix dégressif : plus vous prenez, moins le gramme coûte cher.",
   },
   {
     n: "03",
     title: "Conformité",
-    text: "THC total inférieur à 0,3 %, variétés autorisées, traçabilité complète. Notre gamme Omega propose du H4CBD dans le strict respect de la réglementation en vigueur. Aucun cannabinoïde interdit (HHC, THCP…).",
+    text: "THC total inférieur ou égal à 0,3 %, conformément à la réglementation française. Aucun cannabinoïde interdit (HHC, THCP…).",
   },
 ];
 
@@ -40,16 +40,16 @@ export default function AProposPage() {
           </>
         }
       >
-        Cette boutique CBD est un projet en préparation pour Sylvain, autour du chanvre et
-        d&apos;une exigence simple&nbsp;: rendre le CBD accessible, transparent et
-        premium.
+        Impact Flower, c&apos;est une sélection de fleurs et résines CBD premium, pensée pour
+        toute la francophonie, avec une exigence simple&nbsp;: un CBD de qualité, au juste
+        prix, livré vite et en toute discrétion.
       </PageIntro>
 
       <div className="container-x">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-sand sm:aspect-[16/9]">
           <Image
             src="/images/lifestyle/about.jpg"
-            alt="Plants de chanvre cultivés en lumière naturelle"
+            alt="Bocaux de fleurs de CBD en lumière naturelle"
             fill
             preload
             sizes="(max-width: 1408px) 100vw, 1328px"
@@ -85,21 +85,21 @@ export default function AProposPage() {
           <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-sand lg:order-2">
             <Image
               src="/images/lifestyle/lab.jpg"
-              alt="Analyse d'un échantillon de chanvre en laboratoire"
+              alt="Sélection d'une fleur de CBD à la pince"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
           </div>
           <div>
-            <p className="eyebrow">Transparence</p>
+            <p className="eyebrow">Service</p>
             <h2 id="lab-title" className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-[2.75rem]">
-              Des résultats consultables, pas des promesses.
+              Une question ? On vous répond.
             </h2>
             <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-              Les certificats d&apos;analyse seront ajoutés aux fiches produits après réception des documents fournisseurs
-              ou sur simple demande. Une question sur un lot&nbsp;? Notre équipe, basée à
-              Paris, répond du lundi au vendredi, de 9&nbsp;h à 18&nbsp;h.
+              Un doute sur un format, une variété ou votre commande&nbsp;? Notre équipe vous
+              répond par e-mail du lundi au vendredi. Expédition sous 24&nbsp;h ouvrées, colis
+              neutre et discret.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link

@@ -44,7 +44,7 @@ export function Footer() {
             <Logo variant="light" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-primary-foreground/75">
               Impact Flower — fleurs et résines CBD premium. Fleurs, résines, pre-rolls et
-              accessoires — THC inférieur à 0,3&nbsp;%, analyses disponibles.
+              accessoires — THC inférieur à 0,3&nbsp;%. Livraison France, Belgique, Suisse, Luxembourg.
             </p>
             <div className="mt-6 flex gap-2">
               <a

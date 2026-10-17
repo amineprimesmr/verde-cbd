@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserId } from "@/app/api/checkout/persist-order";
 import { priceCartOnServer } from "@/lib/pricing-server";
+import { isShippingCountry } from "@/lib/shipping-countries";
 import { validateCheckoutContact } from "@/app/api/checkout/validation";
 import { isDevCheckoutEnabled } from "@/lib/dev-checkout";
 import { generateOrderNumber } from "@/lib/utils";
@@ -24,6 +25,7 @@ interface DevCheckoutBody {
   customer_notes?: string;
   items: unknown;
   shipping_rate_id?: string;
+  shipping_country?: string;
 }
 
 export async function POST(request: Request) {
@@ -51,14 +53,16 @@ export async function POST(request: Request) {
       customer_notes,
       items,
       shipping_rate_id,
+      shipping_country: rawCountry,
     } = body;
+    const country = isShippingCountry(rawCountry) ? rawCountry : "FR";
 
     const invalid = validateCheckoutContact(body);
     if (invalid) {
       return NextResponse.json({ error: invalid }, { status: 400 });
     }
 
-    const pricing = await priceCartOnServer(items, shipping_rate_id);
+    const pricing = await priceCartOnServer(items, shipping_rate_id, country);
     if (!pricing.ok) {
       return NextResponse.json(
         { error: pricing.error, code: "CART_INVALID", issues: pricing.issues, products: pricing.products },
@@ -89,7 +93,7 @@ export async function POST(request: Request) {
       shipping_address_line2: shipping_address_line2 || null,
       shipping_city,
       shipping_postal_code,
-      shipping_country: "FR",
+      shipping_country: country,
       shipping_phone,
       billing_first_name: billing_same_as_shipping
         ? shipping_first_name
@@ -107,7 +111,7 @@ export async function POST(request: Request) {
       billing_postal_code: billing_same_as_shipping
         ? shipping_postal_code
         : billing_postal_code!,
-      billing_country: "FR",
+      billing_country: country,
       customer_email: email,
       customer_notes: customer_notes || null,
       tracking_number: null,

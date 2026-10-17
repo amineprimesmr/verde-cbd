@@ -10,7 +10,6 @@ export default function MentionsLegalesPage() {
         Le site impactflower.fr est édité par PIGEON &amp; CO, SAS à associé unique au
         capital de 1 000 €, immatriculée au RCS de Rennes sous le n° 914 262 126.<br />
         Siège social : 7 rue Lucie Aubrac, 35150 Corps-Nuds.<br />
-        Établissement : Le Chanvrier Français — CBD Rennes, 8 place Sainte-Anne, 35000 Rennes.<br />
         Directeur de la publication : Sylvain Pigeon, président.
 
       </p>
