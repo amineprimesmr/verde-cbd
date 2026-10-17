@@ -56,7 +56,7 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${poppins.variable} ${display.variable} h-full scroll-smooth`}>
       <body className="flex min-h-full flex-col antialiased">
-        {!COMMERCE_ENABLED && <div className="bg-foreground px-4 py-2 text-center text-xs text-accent">Boutique de démonstration · Catalogue et visuels illustratifs · Aucun paiement réel</div>}
+        {!COMMERCE_ENABLED && <div className="bg-foreground px-4 py-2 text-center text-xs text-white/80">Boutique de démonstration · Catalogue et visuels illustratifs · Aucun paiement réel</div>}
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

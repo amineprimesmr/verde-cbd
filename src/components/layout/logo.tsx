@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -8,14 +9,14 @@ interface LogoProps {
   priority?: boolean;
 }
 
-export function Logo({ variant = "dark", className }: LogoProps) {
+export function Logo({ variant = "dark", className, priority }: LogoProps) {
   return (
     <Link
       href="/"
       className={cn("relative block shrink-0 transition-opacity hover:opacity-80", className)}
       aria-label="Impact Flower — Accueil"
     >
-      <span className={cn("font-display text-2xl font-black uppercase tracking-tight", variant === "light" ? "text-white" : "text-foreground")}>Impact<span className="text-primary">Flower</span></span>
+      <Image src={variant === "light" ? "/brand/logo-white.png" : "/brand/logo-black.png"} alt="Impact Flower" width={642} height={277} preload={priority} className="h-9 w-auto sm:h-10" />
     </Link>
   );
 }

@@ -54,7 +54,7 @@ export function ShopFamilyCard({
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
-      <Link href={href} className="relative block aspect-square overflow-hidden bg-foreground">
+      <Link href={href} className="relative block aspect-square overflow-hidden bg-white">
         <Image
           src={base.images[0] ?? base.image_url}
           alt={familyName(base)}
@@ -64,7 +64,7 @@ export function ShopFamilyCard({
           className="object-cover transition-transform duration-700 hover:scale-[1.03]"
         />
         {base.cbd_percent > 0 && (
-          <span className="absolute bottom-2.5 right-2.5 rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold text-foreground">
+          <span className="absolute bottom-2.5 right-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-primary shadow-sm">
             CBD {base.cbd_percent} %
           </span>
         )}
@@ -127,7 +127,7 @@ export function ShopFamilyCard({
           disabled={outOfStock}
           className={cn(
             "mt-auto flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-            added ? "bg-primary text-primary-foreground" : "bg-foreground text-background hover:bg-primary"
+            added ? "bg-primary text-primary-foreground" : "bg-primary text-primary-foreground hover:bg-primary-light"
           )}
         >
           {added ? (

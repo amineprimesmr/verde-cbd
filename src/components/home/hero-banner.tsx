@@ -16,7 +16,7 @@ const fadeUp = {
 };
 
 const HERO_ALT =
-  "Produits CBD posés sur une pierre naturelle, dans une lumière douce";
+  "Fleurs de CBD dans un bocal en verre sur une table en marbre blanc";
 
 /**
  * Art direction : 9:16 sur mobile, 21:9 dès la tablette paysage.
@@ -58,19 +58,19 @@ export function HeroBanner() {
       {/* Voile pour la lisibilité du texte */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/65 via-ink/15 to-transparent lg:bg-gradient-to-r lg:from-ink/55 lg:via-ink/15 lg:to-transparent"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-white/90 via-white/40 to-transparent lg:bg-gradient-to-r lg:from-white/85 lg:via-white/30 lg:to-transparent"
       />
 
       <div className="container-x pb-12 sm:pb-16 lg:pb-0">
-        <div className="max-w-xl text-primary-foreground lg:max-w-2xl">
+        <div className="max-w-xl text-foreground lg:max-w-2xl">
           <motion.p
             custom={0.1}
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="text-[11px] uppercase tracking-[0.22em] text-primary-foreground/85"
+            className="text-[11px] uppercase tracking-[0.22em] text-primary"
           >
-            Chanvre européen · THC &lt; 0,3&nbsp;%
+            Impact Flower · THC &lt; 0,3&nbsp;%
           </motion.p>
           <motion.h1
             id="hero-title"
@@ -78,21 +78,20 @@ export function HeroBanner() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mt-4 font-display text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-[5.25rem]"
+            className="mt-4 font-display text-[2.4rem] leading-[1.05] sm:text-5xl lg:text-[4rem]"
           >
-            Le calme,
+            Fleurs & résines CBD,
             <br />
-            <em className="font-light italic">cultivé avec soin.</em>
+            <span className="text-primary">sélectionnées à Rennes.</span>
           </motion.h1>
           <motion.p
             custom={0.32}
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mt-5 max-w-md text-[15px] leading-relaxed text-primary-foreground/85 sm:text-base"
+            className="mt-5 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:text-base"
           >
-            Fleurs, pre-rolls, résines et accessoires : explorez les
-            classiques du chanvre, dans une boutique pensée pour vous.
+            De 1 à 10 g, du classique aux effets puissants. Livraison Colissimo offerte dès 70 €.
           </motion.p>
           <motion.div
             custom={0.44}
@@ -103,14 +102,14 @@ export function HeroBanner() {
           >
             <Link
               href="/boutique"
-              className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary-foreground px-7 text-sm font-medium text-foreground hover:bg-white"
+              className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary-light"
             >
               Découvrir la boutique
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
             </Link>
             <Link
               href="/a-propos"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-primary-foreground/50 px-7 text-sm font-medium text-primary-foreground hover:border-primary-foreground hover:bg-primary-foreground/10"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-foreground/30 px-7 text-sm font-medium text-foreground hover:border-foreground hover:bg-foreground/5"
             >
               Notre démarche
             </Link>
