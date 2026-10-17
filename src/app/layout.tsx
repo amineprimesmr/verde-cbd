@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   robots: { index: COMMERCE_ENABLED, follow: COMMERCE_ENABLED },
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Impact Flower — Fleurs & résines CBD, Rennes",
+    default: "Impact Flower — Fleurs & résines CBD premium",
     template: "%s | Impact Flower",
   },
   description:
@@ -34,14 +34,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     siteName: "Impact Flower",
-    title: "Impact Flower — Fleurs & résines CBD, Rennes",
+    title: "Impact Flower — Fleurs & résines CBD premium",
     description:
       "Fleurs, pre-rolls, résines et accessoires CBD. Livraison offerte dès 70 €.",
     images: [{ url: "/images/hero/hero-desktop.jpg" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Impact Flower — Fleurs & résines CBD, Rennes",
+    title: "Impact Flower — Fleurs & résines CBD premium",
     description:
       "Fleurs, pre-rolls, résines et accessoires CBD. Livraison offerte dès 70 €.",
     images: ["/images/hero/hero-desktop.jpg"],

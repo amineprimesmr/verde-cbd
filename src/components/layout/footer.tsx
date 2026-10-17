@@ -43,7 +43,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo variant="light" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-primary-foreground/75">
-              Impact Flower — Le Chanvrier Français, CBD shop au 8 place Sainte-Anne à Rennes. Fleurs, résines, pre-rolls et
+              Impact Flower — fleurs et résines CBD premium. Fleurs, résines, pre-rolls et
               accessoires — THC inférieur à 0,3&nbsp;%, analyses disponibles.
             </p>
             <div className="mt-6 flex gap-2">
@@ -101,7 +101,7 @@ export function Footer() {
             Produits réservés aux personnes majeures (18 ans et plus). Le CBD
             n&apos;est pas un médicament et ne peut se substituer à un traitement
             médical. Nos produits contiennent moins de 0,3&nbsp;% de THC
-            conformément à la législation française. PIGEON &amp; CO, SAS — RCS Rennes 914 262 126.
+            conformément à la législation française. Édité par PIGEON &amp; CO (voir mentions légales).
           </p>
           <p className="mt-4 text-xs text-primary-foreground/65">
             © {new Date().getFullYear()} Impact Flower — PIGEON & CO. Tous droits réservés.

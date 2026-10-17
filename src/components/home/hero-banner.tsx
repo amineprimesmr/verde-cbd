@@ -82,7 +82,7 @@ export function HeroBanner() {
           >
             Fleurs & résines CBD,
             <br />
-            <span className="text-primary">sélectionnées à Rennes.</span>
+            <span className="text-primary">sélectionnées avec exigence.</span>
           </motion.h1>
           <motion.p
             custom={0.32}

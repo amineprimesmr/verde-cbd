@@ -170,7 +170,7 @@ export function HomeContent({ bestSellers, newArrivals, categories }: HomeConten
             />
             <FadeIn delay={0.1}>
               <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
-                Impact Flower, c'est la boutique en ligne du Chanvrier Français, CBD shop à Rennes. Notre objectif : une
+                Impact Flower, c'est une sélection de fleurs et résines CBD pensée pour toute la francophonie. Notre objectif : une
                 sélection lisible, des formats faciles à comparer et des informations
                 de lot accessibles. Cette première collection illustre la gamme
                 envisagée avant la sélection définitive des fournisseurs.
