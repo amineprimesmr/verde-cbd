@@ -246,7 +246,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                 ))}
               </ul>
 
-              <p className="eyebrow mt-10">CBD</p>
+              <p className="eyebrow mt-10">Impact Flower</p>
               <ul className="mt-3 space-y-0.5">
                 {SECONDARY_LINKS.map((link) => (
                   <li key={link.href}>

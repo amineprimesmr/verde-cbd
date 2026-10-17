@@ -43,7 +43,7 @@ export function CartLine({ product, quantity, highlight, onNavigate, size = "sm"
       animate={{
         opacity: 1,
         y: 0,
-        backgroundColor: highlight ? ["#e4e8da", "#fffdf9"] : "#fffdf9",
+        backgroundColor: highlight ? ["#e9fbe4", "#ffffff"] : "#ffffff",
       }}
       exit={{ opacity: 0, x: 40, transition: { duration: 0.2 } }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1], backgroundColor: { duration: 1.6 } }}

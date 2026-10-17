@@ -169,7 +169,7 @@ export function HomeContent({ bestSellers, newArrivals, categories }: HomeConten
             />
             <FadeIn delay={0.1}>
               <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
-                CBD est le projet de boutique de Sylvain. Notre objectif : une
+                Impact Flower, c'est la boutique en ligne du Chanvrier Français, CBD shop à Rennes. Notre objectif : une
                 sélection lisible, des formats faciles à comparer et des informations
                 de lot accessibles. Cette première collection illustre la gamme
                 envisagée avant la sélection définitive des fournisseurs.
@@ -289,7 +289,7 @@ export function HomeContent({ bestSellers, newArrivals, categories }: HomeConten
       <section aria-labelledby="newsletter-title" className="bg-sand">
         <div className="container-x grid gap-8 py-16 sm:py-20 lg:grid-cols-2 lg:items-end lg:gap-16 lg:py-24">
           <FadeIn>
-            <p className="eyebrow">Lettre CBD</p>
+            <p className="eyebrow">Lettre Impact</p>
             <h2 id="newsletter-title" className="mt-3 font-display text-[2rem] leading-[1.1] text-foreground sm:text-[2.75rem]">
               Nouveautés et offres, sans excès.
             </h2>

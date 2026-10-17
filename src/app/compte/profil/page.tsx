@@ -70,7 +70,7 @@ export default function ProfilPage() {
       <Link href="/compte" className="text-sm text-emerald-700 hover:underline">
         ← Retour au compte
       </Link>
-      <h1 className="mt-4 text-3xl font-bold text-stone-900">Mon profil</h1>
+      <h1 className="mt-4 text-3xl font-bold text-zinc-900">Mon profil</h1>
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-4">
         <div className="grid grid-cols-2 gap-4">

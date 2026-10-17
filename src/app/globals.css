@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  /* Naturel premium — crème, sable, pierre, sauge profonde */
-  --background: #f7f3ec;
-  --foreground: #1f231e;
-  --muted: #4f524b;
-  --muted-foreground: #5b5e56;
-  --card: #fffdf9;
-  --border: #e4ddd0;
-  --primary: #2f4637;
-  --primary-foreground: #fbf8f2;
-  --primary-light: #43604c;
-  --accent: #4b5e45;
-  --accent-soft: #e4e8da;
-  --cream: #f1ebe0;
-  --warm: #ebe4d6;
-  --sand: #e2d8c6;
-  --stone: #cfc6b5;
-  --ink: #1f231e;
-  --shadow-sm: 0 1px 2px rgb(31 35 30 / 0.04);
-  --shadow-md: 0 4px 16px rgb(31 35 30 / 0.06);
-  --shadow-lg: 0 12px 40px rgb(31 35 30 / 0.08);
-  --shadow-xl: 0 24px 64px rgb(31 35 30 / 0.1);
+  /* Impact Flower — noir, blanc, vert vif */
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --muted: #3f3f46;
+  --muted-foreground: #52525b;
+  --card: #ffffff;
+  --border: #e4e4e7;
+  --primary: #0b8a3e;
+  --primary-foreground: #ffffff;
+  --primary-light: #12a84d;
+  --accent: #7ee36b;
+  --accent-soft: #e9fbe4;
+  --cream: #f4f4f5;
+  --warm: #f4f4f5;
+  --sand: #e4e4e7;
+  --stone: #d4d4d8;
+  --ink: #0a0a0a;
+  --shadow-sm: 0 1px 2px rgb(10 10 10 / 0.04);
+  --shadow-md: 0 4px 16px rgb(10 10 10 / 0.06);
+  --shadow-lg: 0 12px 40px rgb(10 10 10 / 0.08);
+  --shadow-xl: 0 24px 64px rgb(10 10 10 / 0.1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --duration-fast: 150ms;
@@ -48,7 +48,7 @@
   --color-stone: var(--stone);
   --color-ink: var(--ink);
   --font-sans: var(--font-poppins);
-  --font-display: var(--font-fraunces);
+  --font-display: var(--font-display-face);
 }
 
 * {
@@ -325,4 +325,10 @@ details[open] .details-icon {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Titres Impact Flower : grotesque gras, serré */
+.font-display {
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }

@@ -106,7 +106,7 @@ export function NewsletterForm({ tone = "light", className }: NewsletterFormProp
         </button>
       </div>
       {error && (
-        <p id={errorId} role="alert" className={cn("mt-2 text-xs", dark ? "text-[#f3c9bd]" : "text-[#9b3a26]")}>
+        <p id={errorId} role="alert" className={cn("mt-2 text-xs", dark ? "text-red-300" : "text-red-700")}>
           {error}
         </p>
       )}

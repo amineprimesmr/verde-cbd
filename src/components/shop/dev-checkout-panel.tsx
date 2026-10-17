@@ -75,23 +75,23 @@ export function DevCheckoutPanel({
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 w-[min(100vw-2rem,22rem)] rounded-2xl border-2 border-dashed border-amber-400/80 bg-amber-50 p-4 shadow-xl">
+    <div className="fixed bottom-4 right-4 z-50 w-[min(100vw-2rem,22rem)] rounded-2xl border-2 border-dashed border-emerald-400/80 bg-emerald-50 p-4 shadow-xl">
       <div className="flex items-start gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-200">
-          <FlaskConical className="h-4 w-4 text-amber-900" />
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-200">
+          <FlaskConical className="h-4 w-4 text-emerald-900" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-900">
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-900">
             Mode dev
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-amber-800">
+          <p className="mt-1 text-xs leading-relaxed text-emerald-800">
             Simule un paiement CB réussi sans Mollie — commande marquée payée,
             flux complet jusqu&apos;à la confirmation.
           </p>
         </div>
       </div>
 
-      <div className="mt-3 rounded-lg bg-white/70 px-3 py-2 text-xs text-amber-900">
+      <div className="mt-3 rounded-lg bg-white/70 px-3 py-2 text-xs text-emerald-900">
         <span className="font-medium">{items.length} article(s)</span>
         {" · "}
         <span>{formatPrice(totalCents)} TTC</span>
@@ -108,7 +108,7 @@ export function DevCheckoutPanel({
         size="sm"
         disabled={loading || items.length === 0}
         onClick={simulatePaidCheckout}
-        className="mt-3 w-full bg-amber-600 text-white hover:bg-amber-700"
+        className="mt-3 w-full bg-emerald-600 text-white hover:bg-emerald-700"
       >
         <Zap className="h-4 w-4" />
         {loading ? "Simulation..." : "Simuler paiement CB réussi"}

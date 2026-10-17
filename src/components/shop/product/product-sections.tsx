@@ -131,7 +131,7 @@ export function ProductDifferenceSection({
 }) {
   return (
     <section className="bg-card px-4 py-8">
-      <h2 className="text-lg font-bold text-foreground">La différence CBD</h2>
+      <h2 className="text-lg font-bold text-foreground">La différence Impact Flower</h2>
       <div className="mt-4 divide-y divide-border border-y border-border">
         {items.map((item) => (
           <div key={item.num} className="flex items-center justify-between py-4">

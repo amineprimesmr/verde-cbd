@@ -61,7 +61,7 @@ export default async function AdminDashboard() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-stone-900">Administration</h1>
+        <h1 className="text-3xl font-bold text-zinc-900">Administration</h1>
         <div className="flex gap-2">
           <Link href="/admin/commandes" className="text-sm text-emerald-700 hover:underline">
             Commandes
@@ -74,20 +74,20 @@ export default async function AdminDashboard() {
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map(({ label, value, icon: Icon }) => (
-          <div key={label} className="rounded-xl border border-stone-200 bg-white p-6">
+          <div key={label} className="rounded-xl border border-zinc-200 bg-white p-6">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-stone-500">{label}</span>
+              <span className="text-sm text-zinc-500">{label}</span>
               <Icon className="h-5 w-5 text-emerald-600" />
             </div>
-            <p className="mt-2 text-2xl font-bold text-stone-900">{value}</p>
+            <p className="mt-2 text-2xl font-bold text-zinc-900">{value}</p>
           </div>
         ))}
       </div>
 
-      <h2 className="mt-10 text-xl font-bold text-stone-900">Dernières commandes</h2>
-      <div className="mt-4 overflow-hidden rounded-xl border border-stone-200 bg-white">
+      <h2 className="mt-10 text-xl font-bold text-zinc-900">Dernières commandes</h2>
+      <div className="mt-4 overflow-hidden rounded-xl border border-zinc-200 bg-white">
         <table className="w-full text-sm">
-          <thead className="border-b border-stone-200 bg-stone-50">
+          <thead className="border-b border-zinc-200 bg-zinc-50">
             <tr>
               <th className="px-4 py-3 text-left font-medium">N° Commande</th>
               <th className="px-4 py-3 text-left font-medium">Client</th>
@@ -97,7 +97,7 @@ export default async function AdminDashboard() {
           </thead>
           <tbody>
             {orders?.map((order) => (
-              <tr key={order.id} className="border-b border-stone-100">
+              <tr key={order.id} className="border-b border-zinc-100">
                 <td className="px-4 py-3">
                   <Link href="/admin/commandes" className="text-emerald-700 hover:underline">
                     {order.order_number}
@@ -116,7 +116,7 @@ export default async function AdminDashboard() {
             ))}
             {!orders?.length && (
               <tr>
-                <td colSpan={4} className="px-4 py-8 text-center text-stone-500">
+                <td colSpan={4} className="px-4 py-8 text-center text-zinc-500">
                   Aucune commande
                 </td>
               </tr>

@@ -44,8 +44,8 @@ export default function ContactPage() {
 
   return (
     <div className="mx-auto max-w-lg px-4 py-12 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold text-stone-900">Contact</h1>
-      <p className="mt-2 text-stone-500">
+      <h1 className="text-3xl font-bold text-zinc-900">Contact</h1>
+      <p className="mt-2 text-zinc-500">
         Une question ? Notre équipe vous répond sous 24h.
       </p>
 
@@ -81,7 +81,7 @@ export default function ContactPage() {
         </form>
       )}
 
-      <div className="mt-8 rounded-xl border border-stone-200 bg-white p-6 text-sm text-stone-600">
+      <div className="mt-8 rounded-xl border border-zinc-200 bg-white p-6 text-sm text-zinc-600">
         <p>Utilisez le formulaire pour contacter la boutique.</p>
         <p className="mt-1"><strong>Téléphone :</strong> 01 23 45 67 89</p>
         <p className="mt-1"><strong>Horaires :</strong> Lun-Ven, 9h-18h</p>

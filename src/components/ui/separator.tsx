@@ -10,7 +10,7 @@ export function Separator({
   return (
     <div
       className={cn(
-        "shrink-0 bg-stone-200",
+        "shrink-0 bg-zinc-200",
         orientation === "horizontal" ? "h-px w-full" : "h-full w-px",
         className
       )}

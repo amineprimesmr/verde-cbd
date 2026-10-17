@@ -16,7 +16,7 @@ interface PageProps {
 export const metadata: Metadata = {
   title: "Boutique",
   description:
-    "Pre-rolls, résines, vapes et accessoires CBD. THC < 0,3 %, analyses laboratoire, livraison en 48 h en France.",
+    "Fleurs, résines, pre-rolls et accessoires CBD. THC < 0,3 %, livraison Colissimo offerte dès 70 €.",
 };
 
 const VALID_CATEGORIES = new Set<string>(CATEGORIES.map((c) => c.id));

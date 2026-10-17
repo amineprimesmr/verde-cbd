@@ -103,7 +103,7 @@ export default function AdressesPage() {
         ← Retour au compte
       </Link>
       <div className="mt-4 flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-stone-900">Mes adresses</h1>
+        <h1 className="text-3xl font-bold text-zinc-900">Mes adresses</h1>
         <Button size="sm" onClick={() => setShowForm(!showForm)}>
           <Plus className="mr-1 h-4 w-4" />
           Ajouter
@@ -111,7 +111,7 @@ export default function AdressesPage() {
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4 rounded-xl border border-stone-200 bg-white p-6">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4 rounded-xl border border-zinc-200 bg-white p-6">
           <div className="grid grid-cols-2 gap-4">
             <div>
               <Label>Prénom</Label>
@@ -146,7 +146,7 @@ export default function AdressesPage() {
 
       <div className="mt-6 space-y-4">
         {addresses.map((addr) => (
-          <div key={addr.id} className="rounded-xl border border-stone-200 bg-white p-4">
+          <div key={addr.id} className="rounded-xl border border-zinc-200 bg-white p-4">
             <div className="flex items-start justify-between">
               <div>
                 <div className="flex items-center gap-2">
@@ -157,7 +157,7 @@ export default function AdressesPage() {
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-sm text-stone-600">
+                <p className="mt-1 text-sm text-zinc-600">
                   {addr.first_name} {addr.last_name}<br />
                   {addr.address_line1}<br />
                   {addr.postal_code} {addr.city}<br />
@@ -171,7 +171,7 @@ export default function AdressesPage() {
           </div>
         ))}
         {addresses.length === 0 && !showForm && (
-          <p className="py-8 text-center text-stone-500">Aucune adresse enregistrée</p>
+          <p className="py-8 text-center text-zinc-500">Aucune adresse enregistrée</p>
         )}
       </div>
     </div>

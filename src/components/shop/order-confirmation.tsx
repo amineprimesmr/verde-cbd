@@ -44,14 +44,14 @@ export function OrderConfirmation({
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
           <CheckCircle className="h-8 w-8 text-emerald-600" />
         </div>
-        <h1 className="text-3xl font-bold text-stone-900">
+        <h1 className="text-3xl font-bold text-zinc-900">
           {isPaidCard ? "Paiement confirmé" : order ? "Commande enregistrée" : "Détails de commande"}
         </h1>
-        <p className="mt-2 text-stone-500">
+        <p className="mt-2 text-zinc-500">
           Numéro de commande : <strong>{orderNumber}</strong>
         </p>
         {isDev && (
-          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-900">
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-900">
             <FlaskConical className="h-3.5 w-3.5" />
             Commande simulée — mode développement
           </p>
@@ -77,39 +77,39 @@ export function OrderConfirmation({
       )}
 
       {order && (
-        <div className="mt-8 rounded-xl border border-stone-200 bg-white p-6">
+        <div className="mt-8 rounded-xl border border-zinc-200 bg-white p-6">
           <div className="flex justify-between text-sm">
-            <span className="text-stone-500">Statut</span>
+            <span className="text-zinc-500">Statut</span>
             <span className="font-medium">
               {ORDER_STATUS_LABELS[order.status as keyof typeof ORDER_STATUS_LABELS]}
             </span>
           </div>
           <div className="mt-2 flex justify-between text-sm">
-            <span className="text-stone-500">Paiement</span>
+            <span className="text-zinc-500">Paiement</span>
             <span className="font-medium">
               {order.payment_method === "card" ? "Carte bancaire" : "Virement"}
               {order.payment_status === "paid" && " — Payé"}
             </span>
           </div>
           <div className="mt-2 flex justify-between text-sm">
-            <span className="text-stone-500">Date</span>
+            <span className="text-zinc-500">Date</span>
             <span>{formatDate(order.created_at)}</span>
           </div>
           <div className="mt-2 flex justify-between text-sm">
-            <span className="text-stone-500">Total</span>
+            <span className="text-zinc-500">Total</span>
             <span className="font-bold text-emerald-800">
               {formatPrice(order.total_cents)}
             </span>
           </div>
 
           {order.items && order.items.length > 0 && (
-            <div className="mt-6 border-t border-stone-100 pt-4">
-              <p className="text-sm font-semibold text-stone-900">Articles</p>
+            <div className="mt-6 border-t border-zinc-100 pt-4">
+              <p className="text-sm font-semibold text-zinc-900">Articles</p>
               <ul className="mt-3 space-y-2">
                 {order.items.map((item) => (
                   <li
                     key={item.id}
-                    className="flex justify-between text-sm text-stone-600"
+                    className="flex justify-between text-sm text-zinc-600"
                   >
                     <span>
                       {item.product_name} × {item.quantity}
@@ -121,13 +121,13 @@ export function OrderConfirmation({
             </div>
           )}
 
-          <div className="mt-6 border-t border-stone-100 pt-4 text-sm">
-            <p className="font-semibold text-stone-900">Livraison</p>
-            <p className="mt-1 text-stone-600">
+          <div className="mt-6 border-t border-zinc-100 pt-4 text-sm">
+            <p className="font-semibold text-zinc-900">Livraison</p>
+            <p className="mt-1 text-zinc-600">
               {order.shipping_first_name} {order.shipping_last_name}
             </p>
-            <p className="text-stone-600">{order.shipping_address_line1}</p>
-            <p className="text-stone-600">
+            <p className="text-zinc-600">{order.shipping_address_line1}</p>
+            <p className="text-zinc-600">
               {order.shipping_postal_code} {order.shipping_city}
             </p>
           </div>
@@ -135,27 +135,27 @@ export function OrderConfirmation({
       )}
 
       {order?.payment_method === "bank_transfer" && isBankTransferConfigured() && !isPaidCard && (
-        <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-6">
-          <h2 className="font-semibold text-amber-900">Paiement par virement</h2>
-          <p className="mt-2 text-sm text-amber-800">
+        <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-6">
+          <h2 className="font-semibold text-emerald-900">Paiement par virement</h2>
+          <p className="mt-2 text-sm text-emerald-800">
             Veuillez effectuer votre virement avec les coordonnées suivantes.
             Indiquez votre numéro de commande en référence.
           </p>
           <div className="mt-4 space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-amber-700">Bénéficiaire</span>
+              <span className="text-emerald-700">Bénéficiaire</span>
               <span className="font-medium">{BANK_DETAILS.beneficiary}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-amber-700">IBAN</span>
+              <span className="text-emerald-700">IBAN</span>
               <span className="font-mono font-medium">{BANK_DETAILS.iban}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-amber-700">BIC</span>
+              <span className="text-emerald-700">BIC</span>
               <span className="font-mono font-medium">{BANK_DETAILS.bic}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-amber-700">Référence</span>
+              <span className="text-emerald-700">Référence</span>
               <span className="font-medium">{orderNumber}</span>
             </div>
           </div>

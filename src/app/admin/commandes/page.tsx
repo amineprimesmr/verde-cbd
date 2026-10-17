@@ -103,15 +103,15 @@ export default function AdminCommandesPage() {
       <Link href="/admin" className="text-sm text-emerald-700 hover:underline">
         ← Dashboard
       </Link>
-      <h1 className="mt-4 text-3xl font-bold text-stone-900">Gestion des commandes</h1>
+      <h1 className="mt-4 text-3xl font-bold text-zinc-900">Gestion des commandes</h1>
 
       <div className="mt-8 space-y-4">
         {orders.map((order) => (
-          <div key={order.id} className="rounded-xl border border-stone-200 bg-white p-6">
+          <div key={order.id} className="rounded-xl border border-zinc-200 bg-white p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="font-semibold">{order.order_number}</p>
-                <p className="text-sm text-stone-500">{order.customer_email}</p>
+                <p className="text-sm text-zinc-500">{order.customer_email}</p>
               </div>
               <div className="flex items-center gap-3">
                 <Badge>{ORDER_STATUS_LABELS[order.status]}</Badge>
@@ -123,11 +123,11 @@ export default function AdminCommandesPage() {
             </div>
 
             {selectedOrder === order.id && (
-              <div className="mt-4 border-t border-stone-100 pt-4 space-y-4">
+              <div className="mt-4 border-t border-zinc-100 pt-4 space-y-4">
                 <div>
                   <Label>Nouveau statut</Label>
                   <select
-                    className="mt-1 w-full rounded-lg border border-stone-200 p-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-zinc-200 p-2 text-sm"
                     value={status}
                     onChange={(e) => setStatus(e.target.value as OrderStatus)}
                   >

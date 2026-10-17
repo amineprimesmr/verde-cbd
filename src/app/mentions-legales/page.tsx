@@ -7,8 +7,11 @@ export default function MentionsLegalesPage() {
     <LegalLayout title="Mentions légales">
       <h2>Éditeur du site</h2>
       <p>
-        CBD est le nom temporaire de cette boutique en préparation pour Sylvain.<br />
-        Raison sociale, forme juridique, SIRET, adresse, contact et directeur de publication : à renseigner avant l’ouverture des ventes.
+        Le site impactflower.fr est édité par PIGEON &amp; CO, SAS à associé unique au
+        capital de 1 000 €, immatriculée au RCS de Rennes sous le n° 914 262 126.<br />
+        Siège social : 7 rue Lucie Aubrac, 35150 Corps-Nuds.<br />
+        Établissement : Le Chanvrier Français — CBD Rennes, 8 place Sainte-Anne, 35000 Rennes.<br />
+        Directeur de la publication : Sylvain Pigeon, président.
 
       </p>
 
@@ -21,7 +24,7 @@ export default function MentionsLegalesPage() {
 
       <h2>Produits vendus</h2>
       <p>
-        CBD commercialise des produits à base de chanvre (CBD) conformes à la
+        Impact Flower commercialise des produits à base de chanvre (CBD) conformes à la
         législation française en vigueur. Tous nos produits finis contiennent un
         taux de THC total inférieur ou égal à 0,3%. Les produits sont réservés
         aux personnes majeures (18 ans et plus).
@@ -30,7 +33,7 @@ export default function MentionsLegalesPage() {
       <h2>Avertissement</h2>
       <p>
         Le CBD n&apos;est pas un médicament et ne peut se substituer à un traitement
-        médical. En cas de doute, consultez un professionnel de santé. CBD
+        médical. En cas de doute, consultez un professionnel de santé. PIGEON &amp; CO
         décline toute responsabilité en cas d&apos;usage non conforme de ses produits.
       </p>
     </LegalLayout>

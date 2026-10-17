@@ -13,9 +13,9 @@ export function Logo({ variant = "dark", className }: LogoProps) {
     <Link
       href="/"
       className={cn("relative block shrink-0 transition-opacity hover:opacity-80", className)}
-      aria-label="CBD — Accueil"
+      aria-label="Impact Flower — Accueil"
     >
-      <span className={cn("font-display text-3xl tracking-[0.12em]", variant === "light" ? "text-white" : "text-foreground")}>CBD<span className="text-primary">.</span></span>
+      <span className={cn("font-display text-2xl font-black uppercase tracking-tight", variant === "light" ? "text-white" : "text-foreground")}>Impact<span className="text-primary">Flower</span></span>
     </Link>
   );
 }

@@ -43,7 +43,7 @@ export async function sendOrderConfirmationEmail(params: {
           <tr><td style="padding:8px 0;font-weight:bold;border-top:1px solid #eee;">Total</td><td style="padding:8px 0;text-align:right;font-weight:bold;border-top:1px solid #eee;">${formatPrice(params.totalCents)}</td></tr>
         </table>
         <p><a href="${escapeHtml(trackingUrl)}">Consulter ma commande</a></p>
-        <p style="margin-top:24px;color:#666;font-size:13px;">CBD — Vous recevrez un email dès l'expédition de votre commande.</p>
+        <p style="margin-top:24px;color:#666;font-size:13px;">Impact Flower — Vous recevrez un email dès l'expédition de votre commande.</p>
       </div>
     `,
   });
@@ -82,7 +82,7 @@ export async function sendNewsletterWelcomeEmail(email: string) {
   await resend.emails.send({
     from: FROM_EMAIL,
     to: email,
-    subject: "Bienvenue chez CBD",
+    subject: "Bienvenue chez Impact Flower",
     html: `
       <div style="font-family:sans-serif;max-width:480px;margin:0 auto;">
         <h1 style="font-size:20px;">Bienvenue !</h1>

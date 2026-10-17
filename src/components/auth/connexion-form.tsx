@@ -91,7 +91,7 @@ export function ConnexionForm() {
           <p className="mt-3 text-[15px] leading-relaxed text-[#666]">
             Nous avons envoyé un lien de connexion à{" "}
             <span className="font-semibold text-black">{email.trim()}</span>.
-            Cliquez dessus pour vous connecter ou créer votre compte CBD.
+            Cliquez dessus pour vous connecter ou créer votre compte Impact Flower.
           </p>
 
           <button

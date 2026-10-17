@@ -66,7 +66,7 @@ export function ProductCard({
   const badge = outOfStock
     ? { label: "Épuisé", tone: "bg-foreground/80 text-background" }
     : discount
-      ? { label: `−${discount} %`, tone: "bg-[#8a3b2a] text-white" }
+      ? { label: `−${discount} %`, tone: "bg-primary text-white" }
       : isNew
         ? { label: "Nouveau", tone: "bg-card text-foreground" }
         : isBestSeller

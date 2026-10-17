@@ -35,7 +35,7 @@ function EmptyCart({ onClose }: { onClose: () => void }) {
         </div>
         <p className="mt-5 text-lg font-bold text-foreground">Votre panier est vide</p>
         <p className="mt-1.5 max-w-[260px] text-sm text-foreground/55">
-          Pre-rolls, résines et vapes CBD testés en laboratoire, livrés en toute discrétion.
+          Fleurs, résines et pre-rolls CBD, livrés en toute discrétion.
         </p>
         <Link
           href="/boutique"

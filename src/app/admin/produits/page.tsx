@@ -137,14 +137,14 @@ export default function AdminProduitsPage() {
         ← Dashboard
       </Link>
       <div className="mt-4 flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-stone-900">Gestion des produits</h1>
+        <h1 className="text-3xl font-bold text-zinc-900">Gestion des produits</h1>
         <Button onClick={() => { setEditingId(null); setForm({ name: "", slug: "", description: "", short_description: "", category: "fleurs", price_cents: 0, cbd_percent: 0, thc_percent: 0, stock: 0, sku: "", image_url: "" }); setShowForm(!showForm); }}>
           {showForm ? "Annuler" : "Ajouter un produit"}
         </Button>
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="mt-6 grid gap-4 rounded-xl border border-stone-200 bg-white p-6 sm:grid-cols-2">
+        <form onSubmit={handleSubmit} className="mt-6 grid gap-4 rounded-xl border border-zinc-200 bg-white p-6 sm:grid-cols-2">
           <div>
             <Label>Nom</Label>
             <Input className="mt-1" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value, slug: e.target.value.toLowerCase().replace(/\s+/g, "-") })} required />
@@ -167,7 +167,7 @@ export default function AdminProduitsPage() {
           </div>
           <div>
             <Label>Catégorie</Label>
-            <select className="mt-1 w-full rounded-lg border border-stone-200 p-2" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as ProductCategory })}>
+            <select className="mt-1 w-full rounded-lg border border-zinc-200 p-2" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as ProductCategory })}>
               {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
                 <option key={key} value={key}>{label}</option>
               ))}
@@ -189,9 +189,9 @@ export default function AdminProduitsPage() {
 
       {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
 
-      <div className="mt-8 overflow-hidden rounded-xl border border-stone-200 bg-white">
+      <div className="mt-8 overflow-hidden rounded-xl border border-zinc-200 bg-white">
         <table className="w-full text-sm">
-          <thead className="border-b border-stone-200 bg-stone-50">
+          <thead className="border-b border-zinc-200 bg-zinc-50">
             <tr>
               <th className="px-4 py-3 text-left">Produit</th>
               <th className="px-4 py-3 text-left">Catégorie</th>
@@ -202,7 +202,7 @@ export default function AdminProduitsPage() {
           </thead>
           <tbody>
             {products.map((p) => (
-              <tr key={p.id} className="border-b border-stone-100">
+              <tr key={p.id} className="border-b border-zinc-100">
                 <td className="px-4 py-3 font-medium">{p.name}<button type="button" className="ml-3 text-xs text-emerald-700 underline" onClick={() => { setEditingId(p.id); setForm({ name: p.name, slug: p.slug, description: p.description, short_description: p.short_description, category: p.category, price_cents: p.price_cents / 100, cbd_percent: p.cbd_percent, thc_percent: p.thc_percent, stock: p.stock, sku: p.sku, image_url: p.image_url }); setShowForm(true); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Modifier</button></td>
                 <td className="px-4 py-3">{CATEGORY_LABELS[p.category]}</td>
                 <td className="px-4 py-3 text-right">{formatPrice(p.price_cents)}</td>

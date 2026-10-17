@@ -23,7 +23,7 @@ const COLUMNS = [
     ],
   },
   {
-    title: "CBD",
+    title: "Impact Flower",
     links: [
       { href: "/a-propos", label: "Notre histoire" },
       { href: "/mentions-legales", label: "Mentions légales" },
@@ -42,7 +42,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo variant="light" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-primary-foreground/75">
-              CBD premium sélectionné en Europe. Pre-rolls, résines, vapes et
+              CBD premium sélectionné en Europe. Fleurs, résines, pre-rolls et
               accessoires — THC inférieur à 0,3&nbsp;%, analyses disponibles.
             </p>
             <div className="mt-6 flex gap-2">
@@ -103,7 +103,7 @@ export function Footer() {
             conformément à la législation française. Informations de l’entreprise à compléter avant l’ouverture.
           </p>
           <p className="mt-4 text-xs text-primary-foreground/65">
-            © {new Date().getFullYear()} CBD. Tous droits réservés.
+            © {new Date().getFullYear()} Impact Flower — PIGEON & CO. Tous droits réservés.
           </p>
         </div>
       </div>

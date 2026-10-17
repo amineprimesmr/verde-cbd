@@ -28,11 +28,11 @@ export default async function CommandesPage() {
       <Link href="/compte" className="text-sm text-emerald-700 hover:underline">
         ← Retour au compte
       </Link>
-      <h1 className="mt-4 text-3xl font-bold text-stone-900">Mes commandes</h1>
+      <h1 className="mt-4 text-3xl font-bold text-zinc-900">Mes commandes</h1>
 
       {!orderList.length ? (
         <div className="mt-8 py-16 text-center">
-          <p className="text-stone-500">Vous n&apos;avez pas encore passé de commande</p>
+          <p className="text-zinc-500">Vous n&apos;avez pas encore passé de commande</p>
           <Link href="/boutique" className="mt-4 inline-block text-emerald-700 hover:underline">
             Découvrir la boutique
           </Link>
@@ -42,7 +42,7 @@ export default async function CommandesPage() {
           {orderList.map((order) => (
             <div
               key={order.id}
-              className="rounded-xl border border-stone-200 bg-white p-6"
+              className="rounded-xl border border-zinc-200 bg-white p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -52,7 +52,7 @@ export default async function CommandesPage() {
                   >
                     {order.order_number}
                   </Link>
-                  <p className="text-sm text-stone-500">
+                  <p className="text-sm text-zinc-500">
                     {formatDate(order.created_at)}
                   </p>
                 </div>
@@ -72,7 +72,7 @@ export default async function CommandesPage() {
                 </div>
               </div>
               {order.tracking_number && (
-                <p className="mt-2 text-sm text-stone-500">
+                <p className="mt-2 text-sm text-zinc-500">
                   Suivi : {order.tracking_number}
                   {order.tracking_url && (
                     <>

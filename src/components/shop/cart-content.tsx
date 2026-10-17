@@ -33,7 +33,7 @@ export function CartContent({ catalog: initialCatalog }: { catalog?: Product[] }
         </div>
         <p className="mt-6 text-2xl font-bold text-foreground">Votre panier est vide</p>
         <p className="mt-2 max-w-sm text-foreground/55">
-          Pre-rolls, résines et vapes CBD testés en laboratoire, livrés en toute discrétion.
+          Fleurs, résines et pre-rolls CBD, livrés en toute discrétion.
         </p>
         <Link
           href="/boutique"

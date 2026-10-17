@@ -5,13 +5,13 @@ export const metadata = { title: "Conditions Générales de Vente" };
 export default function CGVPage() {
   return (
     <LegalLayout title="Conditions Générales de Vente">
-      <p>Dernière mise à jour : mai 2026</p>
+      <p>Dernière mise à jour : octobre 2026</p>
 
       <h2>Article 1 — Objet</h2>
       <p>
         Les présentes Conditions Générales de Vente (CGV) régissent les relations
-        contractuelles entre CBD SAS et tout client souhaitant acheter des
-        produits CBD via le site verde-cbd.fr.
+        contractuelles entre PIGEON &amp; CO (SAS au capital de 1 000 €, RCS Rennes 914 262 126, 7 rue Lucie Aubrac, 35150 Corps-Nuds), exploitant la marque Impact Flower, et tout client souhaitant acheter des
+        produits CBD via le site impactflower.fr.
       </p>
 
       <h2>Article 2 — Produits</h2>
@@ -35,7 +35,7 @@ export default function CGVPage() {
         Les commandes sont expédiées sous 24 à 48h ouvrées après confirmation du
         paiement. Les colis sont expédiés en Colissimo (4,90 € TTC).
         La livraison est gratuite à partir de 70 € d&apos;achat.
-        CBD livre exclusivement en France métropolitaine.
+        Impact Flower livre exclusivement en France métropolitaine.
       </p>
 
       <h2>Article 5 — Droit de rétractation</h2>

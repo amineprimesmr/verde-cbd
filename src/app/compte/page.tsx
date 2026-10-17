@@ -50,8 +50,8 @@ export default async function ComptePage() {
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-stone-900">Mon compte</h1>
-          <p className="mt-1 text-stone-500">
+          <h1 className="text-3xl font-bold text-zinc-900">Mon compte</h1>
+          <p className="mt-1 text-zinc-500">
             Bonjour {profile?.first_name || user.email}
           </p>
         </div>
@@ -68,11 +68,11 @@ export default async function ComptePage() {
           <Link
             key={href}
             href={href}
-            className="rounded-xl border border-stone-200 bg-white p-6 transition-shadow hover:shadow-md"
+            className="rounded-xl border border-zinc-200 bg-white p-6 transition-shadow hover:shadow-md"
           >
             <Icon className="h-8 w-8 text-emerald-700" />
-            <h2 className="mt-3 font-semibold text-stone-900">{title}</h2>
-            <p className="mt-1 text-sm text-stone-500">{desc}</p>
+            <h2 className="mt-3 font-semibold text-zinc-900">{title}</h2>
+            <p className="mt-1 text-sm text-zinc-500">{desc}</p>
           </Link>
         ))}
       </div>

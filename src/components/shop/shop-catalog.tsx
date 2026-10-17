@@ -42,7 +42,7 @@ export function ShopCatalog({
   const intro = query
     ? null
     : activeCat?.description ??
-      "Pre-rolls, résines, vapes et accessoires, sélectionnés en Europe et analysés en laboratoire.";
+      "Fleurs, résines, pre-rolls et accessoires CBD, de 1 à 10 g.";
 
   // Clé de liste : relance l'animation d'apparition à chaque changement de filtre.
   const listKey = `${activeCategory ?? "all"}-${activeSubcategory ?? ""}-${query ?? ""}-${sort ?? ""}`;
