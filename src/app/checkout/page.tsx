@@ -14,7 +14,11 @@ export default async function CheckoutPage() {
   ]);
 
   return (
-    <CheckoutForm shippingRates={shippingRates} catalog={catalog} demoMode={!COMMERCE_ENABLED && isDevCheckoutEnabled()}
+    <CheckoutForm
+      shippingRates={shippingRates}
+      catalog={catalog}
+      demoMode={!COMMERCE_ENABLED && isDevCheckoutEnabled()}
       paymentsPending={!COMMERCE_ENABLED && !isDevCheckoutEnabled()}
-    />;
+    />
+  );
 }
