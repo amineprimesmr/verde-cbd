@@ -80,6 +80,8 @@ interface CheckoutFormProps {
   shippingRates: ShippingRate[];
   catalog?: Product[];
   demoMode?: boolean;
+  /** Paiement en ligne pas encore ouvert (en attente de validation Mollie). */
+  paymentsPending?: boolean;
 }
 
 const checkoutInputClass =
@@ -150,7 +152,7 @@ const REASSURANCE = [
   { icon: RotateCcw, title: "14 jours", text: "Pour changer d'avis" },
 ];
 
-export function CheckoutForm({ shippingRates, catalog: initialCatalog, demoMode = false }: CheckoutFormProps) {
+export function CheckoutForm({ shippingRates, catalog: initialCatalog, demoMode = false, paymentsPending = false }: CheckoutFormProps) {
   const router = useRouter();
   const items = useCartStore((s) => s.items);
   const clearCart = useCartStore((s) => s.clearCart);
@@ -703,7 +705,7 @@ export function CheckoutForm({ shippingRates, catalog: initialCatalog, demoMode 
               <div className="mt-8 space-y-3">
                 <button
                   type="submit"
-                  disabled={loading}
+                  disabled={loading || paymentsPending}
                   className="flex h-[56px] w-full items-center justify-center gap-2 rounded-xl bg-primary text-[15px] font-bold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
                 >
                   {loading ? (
@@ -714,7 +716,7 @@ export function CheckoutForm({ shippingRates, catalog: initialCatalog, demoMode 
                   ) : (
                     <>
                       <Lock className="h-4 w-4" />
-                      {demoMode ? "Tester la commande" : paymentMethod === "card" ? "Payer" : "Commander"} {formatPrice(totals.total)}
+                      {paymentsPending ? "Paiement en ligne bientôt disponible ·" : demoMode ? "Tester la commande" : paymentMethod === "card" ? "Payer" : "Commander"} {formatPrice(totals.total)}
                     </>
                   )}
                 </button>

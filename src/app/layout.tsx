@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Poppins, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SiteChrome } from "@/components/layout/site-chrome";
-import { COMMERCE_ENABLED } from "@/lib/commerce";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -21,7 +20,7 @@ const display = Space_Grotesk({
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
-  robots: { index: COMMERCE_ENABLED, follow: COMMERCE_ENABLED },
+  robots: { index: true, follow: true },
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Impact Flower — Fleurs & résines CBD premium",
@@ -56,7 +55,6 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${poppins.variable} ${display.variable} h-full scroll-smooth`}>
       <body className="flex min-h-full flex-col antialiased">
-        {!COMMERCE_ENABLED && <div className="bg-foreground px-4 py-2 text-center text-xs text-white/80">Boutique de démonstration · Catalogue et visuels illustratifs · Aucun paiement réel</div>}
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

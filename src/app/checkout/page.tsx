@@ -1,6 +1,7 @@
 import { CheckoutForm } from "@/components/shop/checkout-form";
 import { getProducts, getShippingRates } from "@/lib/data/products";
 import { COMMERCE_ENABLED } from "@/lib/commerce";
+import { isDevCheckoutEnabled } from "@/lib/dev-checkout";
 
 export const metadata = {
   title: "Passer ma commande",
@@ -12,5 +13,8 @@ export default async function CheckoutPage() {
     getProducts(),
   ]);
 
-  return <CheckoutForm shippingRates={shippingRates} catalog={catalog} demoMode={!COMMERCE_ENABLED} />;
+  return (
+    <CheckoutForm shippingRates={shippingRates} catalog={catalog} demoMode={!COMMERCE_ENABLED && isDevCheckoutEnabled()}
+      paymentsPending={!COMMERCE_ENABLED && !isDevCheckoutEnabled()}
+    />;
 }

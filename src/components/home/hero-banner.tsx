@@ -16,7 +16,7 @@ const fadeUp = {
 };
 
 const HERO_ALT =
-  "Fleurs de CBD dans un bocal en verre sur une table en marbre blanc";
+  "Fleurs de CBD posées sur une roche face à une vallée au coucher du soleil";
 
 /**
  * Art direction : 9:16 sur mobile, 21:9 dès la tablette paysage.
@@ -58,19 +58,19 @@ export function HeroBanner() {
       {/* Voile pour la lisibilité du texte */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-white/90 via-white/40 to-transparent lg:bg-gradient-to-r lg:from-white/85 lg:via-white/30 lg:to-transparent"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/30 to-transparent lg:bg-gradient-to-r lg:from-black/70 lg:via-black/25 lg:to-transparent"
       />
 
       <div className="container-x pb-12 sm:pb-16 lg:pb-0">
-        <div className="max-w-xl text-foreground lg:max-w-2xl">
+        <div className="max-w-xl text-white lg:max-w-2xl">
           <motion.p
             custom={0.1}
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="text-[11px] uppercase tracking-[0.22em] text-primary"
+            className="text-[11px] uppercase tracking-[0.22em] text-[#8fd18a]"
           >
-            Impact Flower · THC &lt; 0,3&nbsp;%
+            Le CBD naturellement différent
           </motion.p>
           <motion.h1
             id="hero-title"
@@ -80,16 +80,16 @@ export function HeroBanner() {
             variants={fadeUp}
             className="mt-4 font-display text-[2.4rem] leading-[1.05] sm:text-5xl lg:text-[4rem]"
           >
-            Fleurs & résines CBD,
+            Des fleurs qui ont
             <br />
-            <span className="text-primary">sélectionnées avec exigence.</span>
+            <span className="text-[#8fd18a]">de l&apos;impact.</span>
           </motion.h1>
           <motion.p
             custom={0.32}
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mt-5 max-w-md text-[15px] leading-relaxed text-muted-foreground sm:text-base"
+            className="mt-5 max-w-md text-[15px] leading-relaxed text-white/85 sm:text-base"
           >
             De 1 à 10 g, du classique aux effets puissants. Livraison Colissimo offerte dès 70 €.
           </motion.p>
@@ -102,14 +102,14 @@ export function HeroBanner() {
           >
             <Link
               href="/boutique"
-              className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary-light"
+              className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-medium text-foreground hover:bg-white/90"
             >
               Découvrir la boutique
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
             </Link>
             <Link
               href="/a-propos"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-foreground/30 px-7 text-sm font-medium text-foreground hover:border-foreground hover:bg-foreground/5"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-white/50 px-7 text-sm font-medium text-white hover:border-white hover:bg-white/10"
             >
               Notre démarche
             </Link>
