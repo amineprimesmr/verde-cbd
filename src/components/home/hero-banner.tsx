@@ -23,7 +23,13 @@ const HERO_ALT =
  * Les images sont servies telles quelles (images.unoptimized) : on référence
  * directement les fichiers, getImageProps ne produirait pas de srcSet.
  */
-function HeroPicture() {
+function HeroPicture({ src }: { src?: string }) {
+  if (src) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- aperçu des bannières
+      <img src={src} alt={HERO_ALT} className="absolute inset-0 h-full w-full object-cover" />
+    );
+  }
   return (
     <picture>
       <source media="(min-width: 768px)" srcSet="/images/hero/hero-desktop.jpg" />
@@ -40,7 +46,8 @@ function HeroPicture() {
   );
 }
 
-export function HeroBanner() {
+/** `src` remplace l'image par défaut (page d'aperçu des bannières). */
+export function HeroBanner({ src }: { src?: string } = {}) {
   return (
     <section
       aria-labelledby="hero-title"
@@ -52,7 +59,7 @@ export function HeroBanner() {
         transition={{ duration: 1.8, ease }}
         className="absolute inset-0 -z-10"
       >
-        <HeroPicture />
+        <HeroPicture src={src} />
       </motion.div>
 
       {/* Voile pour la lisibilité du texte */}
