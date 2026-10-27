@@ -68,7 +68,7 @@ export function HeroBanner({ src, mobileSrc }: { src?: string; mobileSrc?: strin
       {/* Voile pour la lisibilité du texte */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/30 to-transparent lg:bg-gradient-to-r lg:from-black/70 lg:via-black/25 lg:to-transparent"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/50 via-45% to-transparent to-75% lg:bg-gradient-to-r lg:from-black/70 lg:via-black/25 lg:to-transparent"
       />
 
       <div className="container-x pb-12 sm:pb-16 lg:pb-0">
