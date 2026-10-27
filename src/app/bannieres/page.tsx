@@ -5,7 +5,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const OPTIONS = Array.from({ length: 10 }, (_, i) => i + 1);
+const OPTIONS = Array.from({ length: 4 }, (_, i) => i + 1);
 
 /** Page de choix : chaque bannière candidate affichée dans le vrai hero du site. */
 export default function BannieresPage() {
@@ -16,7 +16,7 @@ export default function BannieresPage() {
           <span className="absolute left-4 top-4 z-10 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-foreground shadow">
             Bannière {n}
           </span>
-          <HeroBanner src={`/images/hero/options/${n}.jpg?v=2`} />
+          <HeroBanner src={`/images/hero/options/${n}.jpg?v=3`} />
         </div>
       ))}
     </div>
