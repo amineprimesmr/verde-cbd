@@ -16,7 +16,7 @@ export default function BannieresPage() {
           <span className="absolute left-4 top-4 z-10 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-foreground shadow">
             Bannière {n}
           </span>
-          <HeroBanner src={`/images/hero/options/${n}.jpg?v=3`} />
+          <HeroBanner src={`/images/hero/options/${n}.jpg?v=4`} mobileSrc={`/images/hero/options/${n}-mobile.jpg?v=4`} />
         </div>
       ))}
     </div>
