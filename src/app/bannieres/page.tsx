@@ -5,7 +5,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const OPTIONS = Array.from({ length: 4 }, (_, i) => i + 1);
+const OPTIONS = Array.from({ length: 5 }, (_, i) => i + 1);
 
 /** Page de choix : chaque bannière candidate affichée dans le vrai hero du site. */
 export default function BannieresPage() {
