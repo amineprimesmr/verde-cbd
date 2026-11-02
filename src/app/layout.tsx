@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Poppins, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { AgeGate } from "@/components/layout/age-gate";
 import { SiteChrome } from "@/components/layout/site-chrome";
+import { AGE_GATE_INIT_SCRIPT } from "@/lib/age-gate";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -53,9 +55,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${poppins.variable} ${display.variable} h-full scroll-smooth`}>
+    <html lang="fr" className={`${poppins.variable} ${display.variable} h-full scroll-smooth`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: AGE_GATE_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col antialiased">
         <SiteChrome>{children}</SiteChrome>
+        <AgeGate />
       </body>
     </html>
   );

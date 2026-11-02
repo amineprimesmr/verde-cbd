@@ -4,7 +4,7 @@ Version préparée le 1er octobre 2026. Nom commercial temporaire : **CBD**.
 
 Le catalogue contient **44 références** : 7 pre-rolls/coffrets, 6 résines/coffrets, 6 produits de vape rechargeable/e-liquides, 7 accessoires et 18 formats de fleurs (6 variétés × 3, 5 et 10 g). Les prix et stocks ajoutés sont des hypothèses de démonstration, pas un inventaire fournisseur. Les 40 visuels du site sont des illustrations générées avec Higgsfield, à confronter aux emballages réels avant les ventes.
 
-Le site affiche son catalogue sans écran de vérification d'âge. La mention adulte reste dans les informations produit et au moment de commander.
+Un écran de vérification d'âge (date de naissance, 18 ans minimum, exigence Mollie) couvre tout le site sauf les pages légales ; `src/components/layout/age-gate.tsx`. La date n'est pas conservée, seul un cookie de 30 jours garde la confirmation. La mention adulte reste dans les informations produit et au moment de commander.
 
 ### État des ventes
 

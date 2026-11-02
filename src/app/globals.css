@@ -332,3 +332,12 @@ details[open] .details-icon {
   font-weight: 600;
   letter-spacing: -0.025em;
 }
+
+html.age-ok .age-gate {
+  display: none;
+}
+
+html:not(.age-ok):has(.age-gate),
+html:not(.age-ok):has(.age-gate) body {
+  overflow: hidden;
+}

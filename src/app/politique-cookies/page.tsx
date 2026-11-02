@@ -6,14 +6,15 @@ export default function CookiesPage() {
   return (
     <LegalLayout title="Politique de cookies">
       <p>
-        Le site CBD utilise des cookies pour assurer son bon fonctionnement
+        Le site Impact Flower utilise des cookies pour assurer son bon fonctionnement
         et améliorer votre expérience.
       </p>
 
       <h2>Cookies essentiels</h2>
       <p>
         Nécessaires au fonctionnement du site : session utilisateur, panier,
-        vérification d&apos;âge. Ces cookies ne peucessent pas d&apos;être désactivés.
+        vérification d&apos;âge (conservé 30 jours, sans votre date de naissance).
+        Ces cookies ne peuvent pas être désactivés.
       </p>
 
       <h2>Cookies analytiques</h2>
