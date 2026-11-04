@@ -31,7 +31,7 @@ const contactSchema = z.object({
   for (const field of ["billing_first_name", "billing_last_name", "billing_address_line1", "billing_city"] as const) {
     if ((data[field]?.trim().length ?? 0) < 2) ctx.addIssue({ code: "custom", path: [field], message: "Adresse de facturation incomplète" });
   }
-  if (!/^(L-?)?\d{4,5}$/i.test(data.billing_postal_code ?? "")) ctx.addIssue({ code: "custom", path: ["billing_postal_code"], message: "Code postal de facturation invalide" });
+  if (!/^\d{4,5}$/.test(data.billing_postal_code ?? "")) ctx.addIssue({ code: "custom", path: ["billing_postal_code"], message: "Code postal de facturation invalide" });
 });
 
 /** Valide les coordonnées de commande côté serveur. Renvoie un message ou null. */

@@ -48,7 +48,7 @@ const FAQ_GROUPS = [
     items: [
       {
         q: "Où livrez-vous ?",
-        a: "En France métropolitaine (4,90 €, offert dès 70 € d'achat), en Belgique et au Luxembourg (9,90 €) et en Suisse (14,90 €, droits de douane éventuels à la charge du destinataire).",
+        a: "En France métropolitaine (4,90 €, offert dès 70 € d'achat), en Belgique (9,90 €) et en Suisse (14,90 €, droits de douane éventuels à la charge du destinataire).",
       },
       {
         q: "Le colis est-il discret ?",

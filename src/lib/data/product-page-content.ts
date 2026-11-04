@@ -209,7 +209,7 @@ export function getAccordionSections(product: Product) {
       id: "livraison",
       title: "Livraison et Garantie",
       content:
-        "Expédition sous 24h ouvrées. Livraison offerte dès 70 € en France, livraison en Belgique, Suisse et Luxembourg. Retours acceptés sous 14 jours pour les produits non ouverts.",
+        "Expédition sous 24h ouvrées. Livraison offerte dès 70 € en France, livraison en Belgique et en Suisse. Retours acceptés sous 14 jours pour les produits non ouverts.",
     },
   ];
 }

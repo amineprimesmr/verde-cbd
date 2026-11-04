@@ -71,7 +71,7 @@ const checkoutSchema = z.object({
   for (const field of ["billing_first_name", "billing_last_name", "billing_address_line1", "billing_city"] as const) {
     if ((data[field]?.trim().length ?? 0) < 2) ctx.addIssue({ code: "custom", path: [field], message: "Champ de facturation requis" });
   }
-  if (!/^(L-?)?\d{4,5}$/i.test(data.billing_postal_code ?? "")) ctx.addIssue({ code: "custom", path: ["billing_postal_code"], message: "Code postal invalide" });
+  if (!/^\d{4,5}$/.test(data.billing_postal_code ?? "")) ctx.addIssue({ code: "custom", path: ["billing_postal_code"], message: "Code postal invalide" });
 });
 
 type CheckoutFormValues = z.infer<typeof checkoutSchema>;
@@ -168,7 +168,7 @@ export function CheckoutForm({ shippingRates, catalog: initialCatalog, demoMode 
   const errorRef = useRef<HTMLDivElement>(null);
 
   const subtotal = items.reduce((s, i) => s + getLinePriceCents(i.product, i.quantity), 0);
-  const [country, setCountry] = useState<"FR" | "BE" | "LU" | "CH">("FR");
+  const [country, setCountry] = useState<"FR" | "BE" | "CH">("FR");
   // Au-delà du seuil tous les modes sont offerts : le tarif « gratuit » dédié ferait doublon.
   const paidRates = shippingRates.filter((r) => r.price_cents > 0 && subtotal >= r.min_order_cents);
   const visibleRates = country !== "FR" ? [INTERNATIONAL_RATES[country]] : paidRates.length ? paidRates : shippingRates;

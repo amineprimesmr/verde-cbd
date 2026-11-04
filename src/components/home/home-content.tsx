@@ -34,7 +34,7 @@ const HOME_FAQ = [
   },
   {
     q: "Dans quels pays livrez-vous ?",
-    a: "En France métropolitaine (Colissimo 4,90 €, offert dès 70 €), en Belgique et au Luxembourg (9,90 €) et en Suisse (14,90 €, droits de douane éventuels à la charge du destinataire).",
+    a: "En France métropolitaine (Colissimo 4,90 €, offert dès 70 €), en Belgique (9,90 €) et en Suisse (14,90 €, droits de douane éventuels à la charge du destinataire).",
   },
 ];
 
@@ -218,7 +218,7 @@ export function HomeContent({ bestSellers, newArrivals, categories }: HomeConten
             </h2>
             <p className="mt-5 text-[15px] leading-relaxed text-primary-foreground/80">
               Expédition sous 24&nbsp;h ouvrées dans un colis neutre. Livraison en France,
-              Belgique, Suisse et Luxembourg.
+              Belgique et Suisse.
             </p>
             <Link
               href="/boutique"

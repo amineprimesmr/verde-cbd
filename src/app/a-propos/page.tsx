@@ -8,7 +8,7 @@ import { TrustBar } from "@/components/layout/trust-bar";
 export const metadata: Metadata = {
   title: "Notre histoire",
   description:
-    "Impact Flower sélectionne des fleurs et résines CBD premium, de 1 à 10 g, livrées en France, Belgique, Suisse et Luxembourg.",
+    "Impact Flower sélectionne des fleurs et résines CBD premium, de 1 à 10 g, livrées en France, Belgique et Suisse.",
 };
 
 const PILLARS = [

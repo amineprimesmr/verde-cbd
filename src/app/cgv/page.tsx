@@ -35,7 +35,7 @@ export default function CGVPage() {
         Les commandes sont expédiées sous 24 à 48h ouvrées après confirmation du
         paiement. Les colis sont expédiés en Colissimo (4,90 € TTC).
         La livraison est gratuite à partir de 70 € d&apos;achat.
-        Impact Flower livre en France métropolitaine, en Belgique, au Luxembourg et en Suisse. Pour la Suisse, les éventuels droits et taxes d&apos;importation sont à la charge du destinataire.
+        Impact Flower livre en France métropolitaine, en Belgique et en Suisse. Pour la Suisse, les éventuels droits et taxes d&apos;importation sont à la charge du destinataire.
       </p>
 
       <h2>Article 5 — Droit de rétractation</h2>

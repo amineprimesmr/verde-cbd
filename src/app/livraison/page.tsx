@@ -7,7 +7,7 @@ import { formatPrice } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Livraison",
   description:
-    "Tarifs et délais de livraison Impact Flower : France, Belgique, Suisse, Luxembourg. Livraison offerte dès 70 € en France, colis discret.",
+    "Tarifs et délais de livraison Impact Flower : France, Belgique, Suisse. Livraison offerte dès 70 € en France, colis discret.",
 };
 
 const INFOS = [
@@ -18,8 +18,8 @@ const INFOS = [
   },
   {
     icon: MapPin,
-    title: "France, Belgique, Suisse, Luxembourg",
-    text: "Belgique et Luxembourg : 9,90 €. Suisse : 14,90 €, droits de douane éventuels à la charge du destinataire. Les DOM-TOM ne sont pas desservis pour le moment.",
+    title: "France, Belgique, Suisse",
+    text: "Belgique : 9,90 €. Suisse : 14,90 €, droits de douane éventuels à la charge du destinataire. Les DOM-TOM ne sont pas desservis pour le moment.",
   },
   {
     icon: EyeOff,
