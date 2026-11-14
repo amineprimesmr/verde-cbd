@@ -15,10 +15,10 @@ export function LogoMark({ variant = "dark", className, priority }: LogoProps) {
   return (
     <span className={cn("inline-flex h-8 items-center gap-2 sm:h-10 sm:gap-2.5", className)}>
       <Image
-        src={light ? "/brand/mark-white.png" : "/brand/mark-black.png"}
+        src="/brand/mark-glass.png"
         alt=""
-        width={948}
-        height={948}
+        width={384}
+        height={384}
         preload={priority}
         className="h-full w-auto shrink-0"
       />
