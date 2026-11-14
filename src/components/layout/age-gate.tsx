@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import Image from "next/image";
+import { LogoMark } from "@/components/layout/logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -66,13 +66,9 @@ export function AgeGate() {
     >
       <div className="flex min-h-full items-center justify-center p-4">
         <div className="w-full max-w-md rounded-3xl bg-background p-6 text-center shadow-xl sm:p-8">
-          <Image
-            src="/brand/logo-black.png"
-            alt="Impact Flower"
-            width={642}
-            height={277}
-            className="mx-auto h-10 w-auto"
-          />
+          <div className="flex justify-center">
+            <LogoMark />
+          </div>
 
           {status === "minor" ? (
             <div role="alert">

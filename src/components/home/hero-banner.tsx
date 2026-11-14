@@ -43,7 +43,7 @@ function HeroPicture({ src, mobileSrc }: { src?: string; mobileSrc?: string }) {
         fetchPriority="high"
         loading="eager"
         decoding="async"
-        className="absolute inset-0 h-full w-full object-cover object-[center_75%] md:object-[70%_center]"
+        className="absolute inset-0 h-full w-full object-cover"
       />
     </picture>
   );
