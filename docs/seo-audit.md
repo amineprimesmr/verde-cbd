@@ -88,9 +88,9 @@ Note : Google n'affiche plus le champ de recherche de sitelinks depuis fin 2024 
 
 1. **H1 des fiches produit** : le nom de la variété (« White Widow »), sans le format, avec le type en surtitre (« Fleur CBD »). Le format reste visible dans le sélecteur. Fil d'Ariane aligné.
 2. **Sélecteur de format pour toutes les familles au poids** : résines et gammes ont maintenant leurs boutons 1 / 3 / 5 / 10 g comme les fleurs ; les autres formats du même produit ne sont plus proposés en « produits similaires ».
-3. **Bannière (LCP)** : versions WebP de 136 Ko (ordinateur, 1920 px) et 148 Ko (mobile), au lieu de 424 Ko et 339 Ko en JPEG (gardé en secours dans `<picture>`).
+3. **Bannière (LCP)** : versions WebP qualité 88 de 208 Ko (ordinateur, 1920 px) et 260 Ko (mobile), au lieu de 424 Ko et 339 Ko en JPEG, sans perte visible à 100 % (gardé en secours dans `<picture>`).
 4. **Texte de la bannière** : animations framer-motion remplacées par des animations CSS (`hero-fade-up`, `hero-zoom-out` dans `globals.css`). Le H1 s'affiche sans attendre le JavaScript.
-5. **Photos produit** : l'optimisation d'images Vercel renvoie 402 sur ce plan. `scripts/image-variants.mjs` (lancé avant `dev` et `build`) génère des WebP de 256, 640, 1080 et 1920 px dans `public/_img/` (ignoré par git), et `src/lib/image-loader.ts` les sert à `next/image` selon la taille affichée. Une vignette passe d'environ 180 Ko à 6 Ko (256 px) ou 32 Ko (640 px). Toute nouvelle image dans `public/images/` est prise en charge automatiquement au build.
+5. **Photos produit** : l'optimisation d'images Vercel renvoie 402 sur ce plan. `scripts/image-variants.mjs` (lancé avant `dev` et `build`) génère des WebP de 256, 640, 1080 et 1920 px dans `public/_img/` (ignoré par git), et `src/lib/image-loader.ts` les sert à `next/image` selon la taille affichée. Qualité 88 (aucune différence visible à 100 % avec l'original) : une vignette passe de 140 Ko à 10 Ko (256 px) ou 53 Ko (640 px). Toute nouvelle image dans `public/images/` est prise en charge automatiquement au build.
 
 ---
 

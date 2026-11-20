@@ -48,7 +48,7 @@ for await (const file of walk(SRC)) {
       await mkdir(path.dirname(target), { recursive: true });
       await sharp(file)
         .resize({ width, withoutEnlargement: true })
-        .webp({ quality: 74, effort: 5 })
+        .webp({ quality: 88, effort: 5, smartSubsample: true })
         .toFile(target);
       written++;
     });

@@ -11,7 +11,7 @@ const HERO_ALT =
 /**
  * Art direction : 9:16 sur mobile, 21:9 dès la tablette paysage.
  * La bannière n'utilise pas next/image (art direction) : on référence
- * directement les fichiers, en WebP (≈ 140 Ko) avec le JPEG en secours.
+ * directement les fichiers, en WebP (qualité 88, ≈ 230 Ko) avec le JPEG en secours.
  */
 function HeroPicture({ src, mobileSrc }: { src?: string; mobileSrc?: string }) {
   if (src) {
