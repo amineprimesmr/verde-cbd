@@ -187,7 +187,7 @@ export function organizationJsonLd(): Json {
     name: SITE_NAME,
     legalName: "PIGEON & CO",
     url: SITE_URL,
-    logo: absoluteUrl("/images/logo-cbd.png"),
+    logo: absoluteUrl("/brand/logo-impact-flower.png"),
     image: absoluteUrl(DEFAULT_OG_IMAGE),
     description:
       "Boutique CBD en ligne : fleurs CBD, résines CBD et accessoires, THC ≤ 0,3 %, livrés en France, Belgique et Suisse.",

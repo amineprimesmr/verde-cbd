@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins, Space_Grotesk } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import { AgeGate } from "@/components/layout/age-gate";
 import { SiteChrome } from "@/components/layout/site-chrome";
@@ -20,12 +20,6 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const display = Space_Grotesk({
-  variable: "--font-display-face",
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  display: "swap",
-});
 
 const HOME_TITLE = "Impact Flower — Boutique CBD en ligne : fleurs & résines CBD";
 const HOME_DESCRIPTION =
@@ -67,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${poppins.variable} ${display.variable} h-full scroll-smooth`} suppressHydrationWarning>
+    <html lang="fr" className={`${poppins.variable} h-full scroll-smooth`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: AGE_GATE_INIT_SCRIPT }} />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
