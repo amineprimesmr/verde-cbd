@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getMollie } from "@/lib/mollie";
 import { getSupabaseAdmin, restoreStock } from "@/lib/supabase/admin";
-import { sendOrderConfirmationEmail } from "@/lib/emails";
+import { sendNewOrderNotificationEmail, sendOrderConfirmationEmail } from "@/lib/emails";
 
 export async function POST(request: Request) {
   const mollie = getMollie();
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
       .eq("order_number", orderNumber)
       .eq("mollie_payment_id", paymentId)
       .neq("payment_status", "paid")
-      .select("id, customer_email, total_cents")
+      .select("id, customer_email, total_cents, shipping_cents, customer_notes, shipping_first_name, shipping_last_name, shipping_company, shipping_address_line1, shipping_address_line2, shipping_postal_code, shipping_city, shipping_country, shipping_phone")
       .maybeSingle();
 
     if (order) {
@@ -50,6 +50,25 @@ export async function POST(request: Request) {
         orderNumber,
         items: items ?? [],
         totalCents: order.total_cents,
+      });
+
+      await sendNewOrderNotificationEmail({
+        orderNumber,
+        items: items ?? [],
+        totalCents: order.total_cents,
+        shippingCents: order.shipping_cents,
+        customerEmail: order.customer_email,
+        notes: order.customer_notes,
+        shipping: {
+          name: `${order.shipping_first_name} ${order.shipping_last_name}`,
+          company: order.shipping_company,
+          line1: order.shipping_address_line1,
+          line2: order.shipping_address_line2,
+          postalCode: order.shipping_postal_code,
+          city: order.shipping_city,
+          country: order.shipping_country,
+          phone: order.shipping_phone,
+        },
       });
     }
   } else if (["expired", "canceled", "failed"].includes(payment.status)) {

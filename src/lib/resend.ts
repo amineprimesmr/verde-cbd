@@ -15,3 +15,7 @@ export const FROM_EMAIL =
 
 export const CONTACT_INBOX_EMAIL =
   process.env.CONTACT_INBOX_EMAIL || FROM_EMAIL;
+
+/** Adresse qui reçoit une alerte à chaque commande payée. */
+export const ORDER_NOTIFICATION_EMAIL =
+  process.env.ORDER_NOTIFICATION_EMAIL || CONTACT_INBOX_EMAIL;

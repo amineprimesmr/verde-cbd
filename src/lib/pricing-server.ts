@@ -56,7 +56,9 @@ export async function priceCartOnServer(
   }
 
   const catalog = await getProducts();
-  const byId = new Map(catalog.map((p) => [p.id, p]));
+  // Les paniers enregistrés avant l'ouverture des ventes portent l'ancien
+  // identifiant du catalogue statique, égal au slug : on accepte les deux.
+  const byId = new Map(catalog.flatMap((p) => [[p.slug, p] as const, [p.id, p] as const]));
   const lines: PricedLine[] = [];
   const touched: Product[] = [];
 

@@ -1,158 +1,198 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { createClient } from "@/lib/supabase/client";
+import { requireAdmin } from "@/lib/admin";
 import { formatPrice } from "@/lib/utils";
 import { ORDER_STATUS_LABELS, type OrderStatus } from "@/types";
 import { Badge } from "@/components/ui/badge";
+import { OrderActions } from "./order-actions";
 
-interface OrderRow {
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Commandes" };
+
+const FILTERS = [
+  { id: "a-expedier", label: "À expédier" },
+  { id: "expediees", label: "Expédiées" },
+  { id: "toutes", label: "Toutes les commandes payées" },
+  { id: "non-abouties", label: "Paiements non aboutis" },
+] as const;
+type FilterId = (typeof FILTERS)[number]["id"];
+
+const dateFmt = new Intl.DateTimeFormat("fr-FR", {
+  weekday: "short",
+  day: "numeric",
+  month: "long",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Europe/Paris",
+});
+
+interface AdminOrder {
   id: string;
   order_number: string;
-  customer_email: string;
-  status: OrderStatus;
+  status: string;
   payment_status: string;
   total_cents: number;
+  shipping_cents: number;
   created_at: string;
+  customer_email: string;
+  customer_notes: string | null;
+  shipping_first_name: string;
+  shipping_last_name: string;
+  shipping_company: string | null;
+  shipping_address_line1: string;
+  shipping_address_line2: string | null;
+  shipping_postal_code: string;
+  shipping_city: string;
+  shipping_country: string;
+  shipping_phone: string | null;
   tracking_number: string | null;
+  tracking_url: string | null;
+  order_items: { product_name: string; product_sku: string; quantity: number; total_cents: number }[] | null;
 }
 
-export default function AdminCommandesPage() {
-  const router = useRouter();
-  const [orders, setOrders] = useState<OrderRow[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedOrder, setSelectedOrder] = useState<string | null>(null);
-  const [tracking, setTracking] = useState({ number: "", url: "" });
-  const [status, setStatus] = useState<OrderStatus>("processing");
+const COUNTRY: Record<string, string> = { FR: "France", BE: "Belgique", CH: "Suisse" };
 
-  useEffect(() => {
-    loadOrders();
-  }, []);
+export default async function AdminCommandesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ filtre?: string }>;
+}) {
+  const { supabase } = await requireAdmin("/admin/commandes");
+  const { filtre } = await searchParams;
+  const filter: FilterId = FILTERS.some((f) => f.id === filtre) ? (filtre as FilterId) : "a-expedier";
 
-  async function loadOrders() {
-    const supabase = createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      router.push("/connexion");
-      return;
-    }
+  let query = supabase
+    .from("orders")
+    .select("*, order_items(product_name, product_sku, quantity, total_cents)")
+    .order("created_at", { ascending: filter === "a-expedier" })
+    .limit(200);
+  if (filter === "a-expedier") query = query.eq("payment_status", "paid").in("status", ["paid", "processing"]);
+  if (filter === "expediees") query = query.in("status", ["shipped", "delivered"]);
+  if (filter === "toutes") query = query.in("payment_status", ["paid", "refunded"]);
+  if (filter === "non-abouties") query = query.in("payment_status", ["pending", "failed"]);
 
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .single();
-
-    if (profile?.role !== "admin") {
-      router.push("/");
-      return;
-    }
-
-    const { data } = await supabase
-      .from("orders")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    setOrders((data as OrderRow[]) ?? []);
-    setLoading(false);
-  }
-
-  async function updateOrder(orderId: string) {
-    const supabase = createClient();
-    const updates: {
-      status: OrderStatus;
-      tracking_number?: string;
-      tracking_url?: string;
-      shipped_at?: string;
-      delivered_at?: string;
-      payment_status?: string;
-    } = { status };
-
-    if (status === "shipped") {
-      updates.tracking_number = tracking.number;
-      updates.tracking_url = tracking.url;
-      updates.shipped_at = new Date().toISOString();
-    }
-    if (status === "delivered") {
-      updates.delivered_at = new Date().toISOString();
-    }
-    if (status === "paid") {
-      updates.payment_status = "paid";
-    }
-
-    await supabase.from("orders").update(updates).eq("id", orderId);
-    setSelectedOrder(null);
-    loadOrders();
-  }
-
-  if (loading) {
-    return (
-      <div className="flex justify-center py-16">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-600 border-t-transparent" />
-      </div>
-    );
-  }
+  const { data, error } = await query;
+  const orders = data as unknown as AdminOrder[] | null;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <Link href="/admin" className="text-sm text-emerald-700 hover:underline">
-        ← Dashboard
-      </Link>
-      <h1 className="mt-4 text-3xl font-bold text-zinc-900">Gestion des commandes</h1>
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <h1 className="text-2xl font-bold text-zinc-900 sm:text-3xl">Commandes</h1>
 
-      <div className="mt-8 space-y-4">
-        {orders.map((order) => (
-          <div key={order.id} className="rounded-xl border border-zinc-200 bg-white p-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="font-semibold">{order.order_number}</p>
-                <p className="text-sm text-zinc-500">{order.customer_email}</p>
-              </div>
-              <div className="flex items-center gap-3">
-                <Badge>{ORDER_STATUS_LABELS[order.status]}</Badge>
-                <span className="font-bold">{formatPrice(order.total_cents)}</span>
-                <Button size="sm" variant="outline" onClick={() => setSelectedOrder(order.id)}>
-                  Gérer
-                </Button>
-              </div>
-            </div>
-
-            {selectedOrder === order.id && (
-              <div className="mt-4 border-t border-zinc-100 pt-4 space-y-4">
-                <div>
-                  <Label>Nouveau statut</Label>
-                  <select
-                    className="mt-1 w-full rounded-lg border border-zinc-200 p-2 text-sm"
-                    value={status}
-                    onChange={(e) => setStatus(e.target.value as OrderStatus)}
-                  >
-                    {Object.entries(ORDER_STATUS_LABELS).map(([key, label]) => (
-                      <option key={key} value={key}>{label}</option>
-                    ))}
-                  </select>
-                </div>
-                {status === "shipped" && (
-                  <>
-                    <div>
-                      <Label>N° de suivi</Label>
-                      <Input className="mt-1" value={tracking.number} onChange={(e) => setTracking({ ...tracking, number: e.target.value })} />
-                    </div>
-                    <div>
-                      <Label>URL de suivi</Label>
-                      <Input className="mt-1" value={tracking.url} onChange={(e) => setTracking({ ...tracking, url: e.target.value })} />
-                    </div>
-                  </>
-                )}
-                <Button onClick={() => updateOrder(order.id)}>Mettre à jour</Button>
-              </div>
-            )}
-          </div>
+      <div className="mt-5 flex gap-2 overflow-x-auto pb-1">
+        {FILTERS.map((f) => (
+          <Link
+            key={f.id}
+            href={`/admin/commandes?filtre=${f.id}`}
+            className={`shrink-0 rounded-full border px-4 py-2 text-sm ${
+              f.id === filter
+                ? "border-emerald-700 bg-emerald-700 text-white"
+                : "border-zinc-200 bg-white text-zinc-700 hover:border-emerald-700"
+            }`}
+          >
+            {f.label}
+          </Link>
         ))}
+      </div>
+
+      {filter === "non-abouties" && (
+        <p className="mt-4 text-sm text-zinc-500">
+          Paniers où le client a ouvert le paiement sans le terminer. Rien à expédier ; le stock est remis
+          automatiquement quand Mollie confirme l&apos;échec.
+        </p>
+      )}
+
+      {error && <p className="mt-6 text-red-600">Impossible de charger les commandes.</p>}
+
+      <div className="mt-6 space-y-4">
+        {orders?.map((order) => {
+          const status = order.status as OrderStatus;
+          const paid = order.payment_status === "paid";
+          return (
+            <article
+              key={order.id}
+              id={order.order_number}
+              className="scroll-mt-24 rounded-xl border border-zinc-200 bg-white p-5"
+            >
+              <header className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <p className="font-semibold text-zinc-900">{order.order_number}</p>
+                  <p className="text-sm text-zinc-500">{dateFmt.format(new Date(order.created_at))}</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge>{ORDER_STATUS_LABELS[status]}</Badge>
+                  {!paid && <Badge variant="secondary">Paiement {order.payment_status === "failed" ? "échoué" : "non terminé"}</Badge>}
+                  <span className="text-lg font-bold">{formatPrice(order.total_cents)}</span>
+                </div>
+              </header>
+
+              <div className="mt-4 grid gap-5 sm:grid-cols-2">
+                <div>
+                  <h2 className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Articles</h2>
+                  <ul className="mt-2 space-y-1 text-sm">
+                    {order.order_items?.map((item, i) => (
+                      <li key={i} className="flex justify-between gap-3">
+                        <span>
+                          <strong>{item.quantity} ×</strong> {item.product_name}
+                          <span className="ml-1 text-xs text-zinc-400">{item.product_sku}</span>
+                        </span>
+                        <span className="shrink-0 text-zinc-600">{formatPrice(item.total_cents)}</span>
+                      </li>
+                    ))}
+                    <li className="flex justify-between gap-3 text-zinc-500">
+                      <span>Livraison</span>
+                      <span>{order.shipping_cents === 0 ? "Offerte" : formatPrice(order.shipping_cents)}</span>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h2 className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Livrer à</h2>
+                  <p className="mt-2 text-sm leading-relaxed">
+                    <strong>
+                      {order.shipping_first_name} {order.shipping_last_name}
+                    </strong>
+                    {order.shipping_company && <><br />{order.shipping_company}</>}
+                    <br />
+                    {order.shipping_address_line1}
+                    {order.shipping_address_line2 && <><br />{order.shipping_address_line2}</>}
+                    <br />
+                    {order.shipping_postal_code} {order.shipping_city}
+                    <br />
+                    {COUNTRY[order.shipping_country] ?? order.shipping_country}
+                  </p>
+                  <p className="mt-2 text-sm text-zinc-600">
+                    {order.shipping_phone && <>{order.shipping_phone} · </>}
+                    <a href={`mailto:${order.customer_email}`} className="text-emerald-700 hover:underline">
+                      {order.customer_email}
+                    </a>
+                  </p>
+                  {order.customer_notes && (
+                    <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                      Note du client : {order.customer_notes}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {order.tracking_number && (
+                <p className="mt-4 text-sm text-zinc-600">
+                  Suivi :{" "}
+                  <a href={order.tracking_url ?? "#"} target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">
+                    {order.tracking_number}
+                  </a>
+                </p>
+              )}
+
+              <div className="mt-4 border-t border-zinc-100 pt-4">
+                <OrderActions orderId={order.id} status={status} paid={paid} />
+              </div>
+            </article>
+          );
+        })}
+
+        {!error && !orders?.length && (
+          <p className="rounded-xl border border-dashed border-zinc-300 bg-white px-4 py-12 text-center text-zinc-500">
+            {filter === "a-expedier" ? "Aucune commande à expédier." : "Aucune commande ici."}
+          </p>
+        )}
       </div>
     </div>
   );

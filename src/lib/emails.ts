@@ -1,4 +1,4 @@
-import { getResend, FROM_EMAIL, CONTACT_INBOX_EMAIL } from "@/lib/resend";
+import { getResend, FROM_EMAIL, CONTACT_INBOX_EMAIL, ORDER_NOTIFICATION_EMAIL } from "@/lib/resend";
 import { formatPrice } from "@/lib/utils";
 import { createOrderAccessToken } from "@/lib/order-access";
 
@@ -33,7 +33,7 @@ export async function sendOrderConfirmationEmail(params: {
   const result = await resend.emails.send({
     from: FROM_EMAIL,
     to: params.to,
-    subject: `Confirmation de commande ${params.orderNumber} — CBD`,
+    subject: `Confirmation de commande ${params.orderNumber} — Impact Flower`,
     html: `
       <div style="font-family:sans-serif;max-width:480px;margin:0 auto;">
         <h1 style="font-size:20px;">Merci pour votre commande !</h1>
@@ -48,6 +48,97 @@ export async function sendOrderConfirmationEmail(params: {
     `,
   });
   if (result.error) console.error("Order confirmation email failed:", result.error.message);
+}
+
+/** Prévient la boutique qu'une commande vient d'être payée et doit être expédiée. */
+export async function sendNewOrderNotificationEmail(params: {
+  orderNumber: string;
+  items: OrderConfirmationItem[];
+  totalCents: number;
+  shippingCents: number;
+  customerEmail: string;
+  shipping: {
+    name: string;
+    company?: string | null;
+    line1: string;
+    line2?: string | null;
+    postalCode: string;
+    city: string;
+    country: string;
+    phone?: string | null;
+  };
+  notes?: string | null;
+}) {
+  const resend = getResend();
+  if (!resend) return;
+
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://impactflower.fr";
+  const s = params.shipping;
+  const itemsHtml = params.items
+    .map(
+      (item) =>
+        `<tr><td style="padding:6px 0;">${escapeHtml(item.product_name)} × ${item.quantity}</td><td style="padding:6px 0;text-align:right;">${formatPrice(item.total_cents ?? item.unit_price_cents * item.quantity)}</td></tr>`
+    )
+    .join("");
+  const address = [s.name, s.company, s.line1, s.line2, `${s.postalCode} ${s.city}`, s.country, s.phone]
+    .filter(Boolean)
+    .map((l) => escapeHtml(String(l)))
+    .join("<br />");
+
+  const result = await resend.emails.send({
+    from: FROM_EMAIL,
+    to: ORDER_NOTIFICATION_EMAIL,
+    replyTo: params.customerEmail,
+    subject: `Nouvelle commande ${params.orderNumber} — ${formatPrice(params.totalCents)}`,
+    html: `
+      <div style="font-family:sans-serif;max-width:520px;margin:0 auto;">
+        <h1 style="font-size:20px;">Nouvelle commande payée</h1>
+        <p>Commande <strong>${escapeHtml(params.orderNumber)}</strong>, à préparer et expédier.</p>
+        <table style="width:100%;border-collapse:collapse;margin-top:12px;">
+          ${itemsHtml}
+          <tr><td style="padding:6px 0;color:#666;">Livraison</td><td style="padding:6px 0;text-align:right;color:#666;">${formatPrice(params.shippingCents)}</td></tr>
+          <tr><td style="padding:8px 0;font-weight:bold;border-top:1px solid #eee;">Total payé</td><td style="padding:8px 0;text-align:right;font-weight:bold;border-top:1px solid #eee;">${formatPrice(params.totalCents)}</td></tr>
+        </table>
+        <h2 style="font-size:15px;margin-top:20px;">Adresse de livraison</h2>
+        <p style="line-height:1.5;">${address}</p>
+        <p>Client : ${escapeHtml(params.customerEmail)}</p>
+        ${params.notes ? `<p>Note du client : ${escapeHtml(params.notes)}</p>` : ""}
+        <p style="margin-top:20px;"><a href="${site}/admin/commandes" style="background:#1f4d2e;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;">Ouvrir le portail admin</a></p>
+        <p style="color:#666;font-size:13px;">Après l'envoi du colis, passez la commande en « Expédiée » et ajoutez le numéro de suivi Colissimo.</p>
+      </div>
+    `,
+  });
+  if (result.error) console.error("New order notification email failed:", result.error.message);
+}
+
+/** Informe le client que son colis est parti, avec le lien de suivi Colissimo. */
+export async function sendShippingEmail(params: {
+  to: string;
+  firstName: string;
+  orderNumber: string;
+  trackingNumber: string;
+  trackingUrl: string;
+}) {
+  const resend = getResend();
+  if (!resend) return;
+
+  const result = await resend.emails.send({
+    from: FROM_EMAIL,
+    to: params.to,
+    replyTo: ORDER_NOTIFICATION_EMAIL !== FROM_EMAIL ? ORDER_NOTIFICATION_EMAIL : undefined,
+    subject: `Votre commande ${params.orderNumber} est expédiée — Impact Flower`,
+    html: `
+      <div style="font-family:sans-serif;max-width:480px;margin:0 auto;">
+        <h1 style="font-size:20px;">Votre colis est en route</h1>
+        <p>Bonjour ${escapeHtml(params.firstName)},</p>
+        <p>Votre commande <strong>${escapeHtml(params.orderNumber)}</strong> vient d'être confiée à Colissimo.</p>
+        <p>Numéro de suivi : <strong>${escapeHtml(params.trackingNumber)}</strong></p>
+        <p style="margin-top:20px;"><a href="${escapeHtml(params.trackingUrl)}" style="background:#1f4d2e;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;">Suivre mon colis</a></p>
+        <p style="margin-top:24px;color:#666;font-size:13px;">Merci pour votre confiance. Impact Flower</p>
+      </div>
+    `,
+  });
+  if (result.error) console.error("Shipping email failed:", result.error.message);
 }
 
 export async function sendContactNotificationEmail(params: {

@@ -1,0 +1,47 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { NOINDEX } from "@/lib/seo";
+import { requireAdmin } from "@/lib/admin";
+
+export const metadata: Metadata = {
+  title: { default: "Administration", template: "%s — Administration" },
+  robots: NOINDEX,
+};
+
+const NAV = [
+  { href: "/admin", label: "Tableau de bord" },
+  { href: "/admin/commandes", label: "Commandes" },
+  { href: "/admin/produits", label: "Produits et stock" },
+];
+
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  await requireAdmin();
+
+  return (
+    <div className="min-h-screen bg-zinc-50">
+      <div className="border-b border-zinc-200 bg-white">
+        <nav className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-3 text-sm sm:px-6 lg:px-8">
+          <span className="mr-3 shrink-0 font-semibold text-zinc-900">Portail Impact Flower</span>
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="shrink-0 rounded-full px-3 py-1.5 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href="https://my.mollie.com/dashboard"
+            target="_blank"
+            rel="noreferrer"
+            className="ml-auto shrink-0 rounded-full px-3 py-1.5 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
+          >
+            Paiements Mollie ↗
+          </a>
+        </nav>
+      </div>
+      {children}
+    </div>
+  );
+}

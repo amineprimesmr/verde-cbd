@@ -13,8 +13,15 @@ function isAllowedProduct(product: Product): boolean {
   );
 }
 
+// Le catalogue du code reste la référence pour l'ordre d'affichage et les photos de détail.
+const STATIC_INDEX = new Map(STATIC_PRODUCTS.map((p, i) => [p.slug, i]));
+const byCatalogOrder = (a: Product, b: Product) =>
+  (STATIC_INDEX.get(a.slug) ?? Infinity) - (STATIC_INDEX.get(b.slug) ?? Infinity);
+
 function mapDbProduct(row: Record<string, unknown>): Product {
+  const known = STATIC_PRODUCTS[STATIC_INDEX.get(row.slug as string) ?? -1];
   return {
+    detail_images: known?.detail_images,
     id: row.id as string,
     name: row.name as string,
     slug: row.slug as string,
@@ -25,7 +32,7 @@ function mapDbProduct(row: Record<string, unknown>): Product {
     compare_at_price_cents: row.compare_at_price_cents as number | null,
     thc_percent: Number(row.thc_percent),
     cbd_percent: Number(row.cbd_percent),
-    weight_grams: row.weight_grams as number | null,
+    weight_grams: row.weight_grams == null ? null : Number(row.weight_grams),
     stock: row.stock as number,
     sku: row.sku as string,
     image_url: row.image_url as string,
@@ -106,7 +113,7 @@ async function fetchProductsFromDb(options?: {
     );
 
     if (result && !result.error && result.data) {
-      return result.data.map(mapDbProduct).filter(isAllowedProduct);
+      return result.data.map(mapDbProduct).filter(isAllowedProduct).sort(byCatalogOrder);
     }
   } catch {
     // fallback to static catalog

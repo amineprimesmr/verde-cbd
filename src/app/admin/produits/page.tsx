@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +13,7 @@ export default function AdminProduitsPage() {
   const router = useRouter();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showInactive, setShowInactive] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -58,7 +58,7 @@ export default function AdminProduitsPage() {
     const { data } = await supabase
       .from("products")
       .select("*")
-      .order("created_at", { ascending: false });
+      .order("name", { ascending: true });
 
     if (data) {
       setProducts(
@@ -133,11 +133,8 @@ export default function AdminProduitsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <Link href="/admin" className="text-sm text-emerald-700 hover:underline">
-        ← Dashboard
-      </Link>
-      <div className="mt-4 flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-zinc-900">Gestion des produits</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold text-zinc-900 sm:text-3xl">Produits et stock</h1>
         <Button onClick={() => { setEditingId(null); setForm({ name: "", slug: "", description: "", short_description: "", category: "fleurs", price_cents: 0, cbd_percent: 0, thc_percent: 0, stock: 0, sku: "", image_url: "" }); setShowForm(!showForm); }}>
           {showForm ? "Annuler" : "Ajouter un produit"}
         </Button>
@@ -189,7 +186,11 @@ export default function AdminProduitsPage() {
 
       {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
 
-      <div className="mt-8 overflow-hidden rounded-xl border border-zinc-200 bg-white">
+      <label className="mt-8 flex items-center gap-2 text-sm text-zinc-600">
+        <input type="checkbox" checked={showInactive} onChange={(e) => setShowInactive(e.target.checked)} />
+        Afficher aussi les produits désactivés
+      </label>
+      <div className="mt-3 overflow-x-auto rounded-xl border border-zinc-200 bg-white">
         <table className="w-full text-sm">
           <thead className="border-b border-zinc-200 bg-zinc-50">
             <tr>
@@ -201,7 +202,7 @@ export default function AdminProduitsPage() {
             </tr>
           </thead>
           <tbody>
-            {products.map((p) => (
+            {products.filter((p) => showInactive || p.is_active).map((p) => (
               <tr key={p.id} className="border-b border-zinc-100">
                 <td className="px-4 py-3 font-medium">{p.name}<button type="button" className="ml-3 text-xs text-emerald-700 underline" onClick={() => { setEditingId(p.id); setForm({ name: p.name, slug: p.slug, description: p.description, short_description: p.short_description, category: p.category, price_cents: p.price_cents / 100, cbd_percent: p.cbd_percent, thc_percent: p.thc_percent, stock: p.stock, sku: p.sku, image_url: p.image_url }); setShowForm(true); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Modifier</button></td>
                 <td className="px-4 py-3">{CATEGORY_LABELS[p.category]}</td>
