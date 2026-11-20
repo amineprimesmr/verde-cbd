@@ -98,15 +98,18 @@ L'autre session refait les images, la bannière et `product-detail.tsx`. Pour é
 
 ## 4. Hors code — à faire par Amine ou Sylvain
 
-### Google Search Console (priorité 1, dès le déploiement)
-1. Ajouter la propriété **Domaine** `impactflower.fr` (vérification DNS chez le registrar ou sur Vercel).
-2. Soumettre `https://impactflower.fr/sitemap.xml`.
-3. Inspecter l'URL d'une fiche produit et de `/fleurs-cbd` : « Tester l'URL en ligne » → vérifier dans la capture que le contenu est lu malgré la modale d'âge.
-4. Suivre les rapports « Pages » (les variantes doivent apparaître en « Autre page avec balise canonique correcte »), « Fiches produit » et « Extraits de produits ».
-5. Faire de même sur **Bing Webmaster Tools** (import direct depuis Search Console) : Bing alimente aussi plusieurs moteurs de réponses IA.
+### Google Search Console — fait le 20 nov. 2026
+- Propriété **Domaine** `sc-domain:impactflower.fr` créée sur le compte Google d'Amine, validée par un enregistrement TXT `google-site-verification=…` ajouté au DNS Vercel (ne pas le supprimer, sinon la propriété perd sa validation).
+- Sitemap `https://impactflower.fr/sitemap.xml` soumis : « Opération effectuée », 47 pages découvertes.
+- Avant ces démarches, **aucune page n'était connue de Google**, pas même l'accueil.
+- Indexation prioritaire demandée pour `/`, `/fleurs-cbd`, `/resine-cbd`, `/cbd-pas-cher`, `/cbd-puissant`, `/varietes-cbd` et `/produit/fleur-amnesia-haze-indoor-1g`. La demande suivante (White Widow) a été refusée : limite quotidienne de Google. Les autres pages viendront par le sitemap ; on peut redemander White Widow, Caviar Haze, Strawberry et Moonrock les jours suivants (Inspection de l'URL → Demander une indexation).
+- À suivre dans 1 à 2 semaines : rapports « Pages » (les variantes doivent apparaître en « Autre page avec balise canonique correcte »), « Fiches produit » et « Extraits de produits ».
+
+### Bing Webmaster Tools — en attente de l'accord d'Amine
+- Il faut créer un compte Webmaster Tools (connexion Google ou Microsoft), puis « Importer depuis Google Search Console » : le site et le sitemap sont repris automatiquement. Bing alimente aussi plusieurs moteurs de réponses IA.
 
 ### Vercel
-- Dans les réglages du domaine, déclarer `www.impactflower.fr` en redirection 308 vers `impactflower.fr` (la redirection est déjà dans le code, mais la faire aussi côté domaine évite tout rendu sur www).
+- La redirection `www` → domaine nu (308) est en place dans le code et vérifiée en production ; une redirection au niveau du domaine Vercel serait redondante.
 
 ### Google Business Profile
 - Une boutique **uniquement en ligne n'est pas éligible** selon les règles de Google (il faut accueillir des clients ou se déplacer chez eux). Ne pas créer de fiche avec l'adresse du siège : risque de suspension. À reconsidérer seulement en cas de point de retrait ou de boutique physique.
