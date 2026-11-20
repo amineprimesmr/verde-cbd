@@ -341,3 +341,32 @@ html:not(.age-ok):has(.age-gate),
 html:not(.age-ok):has(.age-gate) body {
   overflow: hidden;
 }
+
+/* Bannière d'accueil : animations en CSS pour que le texte s'affiche sans attendre le JavaScript. */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-zoom-out {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.hero-fade-up {
+  animation: hero-fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-zoom-out {
+  animation: hero-zoom-out 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

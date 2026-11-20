@@ -113,15 +113,14 @@ export default async function ProductPage({ params }: PageProps) {
   if (!product) notFound();
 
   const allProducts = await getProducts({ category: product.category });
-  const relatedProducts = allProducts
-    .filter((p) => p.id !== product.id)
-    .slice(0, 4);
-  const family = product.slug.replace(/-\d+g$/, "");
-  const variants = product.tags.includes("fleur")
-    ? allProducts.filter((p) => p.slug.replace(/-\d+g$/, "") === family).sort((a, b) => (a.weight_grams ?? 0) - (b.weight_grams ?? 0))
-    : [];
-
   const familyAll = await loadFamily(product);
+  // Les autres formats du même produit sont dans le sélecteur, pas dans les suggestions.
+  const familyIds = new Set(familyAll.map((v) => v.id));
+  const relatedProducts = allProducts
+    .filter((p) => !familyIds.has(p.id))
+    .slice(0, 4);
+  // Sélecteur de format pour toute famille au poids (fleurs, résines, gammes).
+  const variants = familyAll.length > 1 ? familyAll : [];
   const lead = canonicalVariant(familyAll);
   const faqs = getProductFaqs(product.category, product.tags.includes("fleur")).filter(
     (f) => !NOT_IN_STRUCTURED_DATA.test(`${f.q} ${f.a}`)

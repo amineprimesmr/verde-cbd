@@ -50,3 +50,6 @@ skills-lock.json
 
 # hors iCloud (le Bureau est synchronisé)
 /node_modules.nosync
+
+# variantes d'images générées (scripts/image-variants.mjs)
+/public/_img/

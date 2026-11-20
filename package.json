@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "images": "node scripts/image-variants.mjs",
+    "predev": "node scripts/image-variants.mjs",
     "dev": "next dev -p 3005 --hostname 127.0.0.1",
+    "prebuild": "node scripts/image-variants.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

@@ -84,15 +84,13 @@ Note : Google n'affiche plus le champ de recherche de sitelinks depuis fin 2024 
 
 ---
 
-## 3. Reste à faire dans le code (après fusion avec l'autre session)
+## 3. Corrections complémentaires (faites le 20 nov. 2026, après fusion)
 
-L'autre session refait les images, la bannière et `product-detail.tsx`. Pour éviter les conflits, ces points sont laissés en l'état :
-
-1. **H1 des fiches produit** : il affiche `White Widow · 1 g`. Mettre plutôt `White Widow` (nom de famille) avec le type en surtitre (« Fleur CBD »), dans `product-detail.tsx`.
-2. **Poids de la bannière (LCP)** : `hero-desktop.jpg` 389 Ko et `hero-mobile.jpg` 402 Ko en JPEG. Viser moins de 150 Ko en AVIF/WebP (balise `<picture>` déjà en place), avec `width`/`height` explicites.
-3. **Texte de la bannière masqué jusqu'à l'hydratation** : le H1 et le sous-titre sont rendus avec `opacity:0` (framer-motion) et n'apparaissent qu'une fois le JavaScript chargé. Une animation CSS (`@keyframes`) donnerait le même effet sans retarder l'affichage.
-4. **`images.unoptimized: true`** : les photos produit (1000×1000, 93 Ko en moyenne) sont servies telles quelles, même pour des vignettes de 96 à 300 px. Soit générer au build des variantes WebP 400/800 px (script `sharp`), soit réactiver l'optimisation d'images Vercel si l'offre le permet.
-5. **Formats des résines** : la fiche n'affiche le sélecteur 1 / 5 / 10 g que pour les fleurs (`tags.includes("fleur")`) ; à étendre aux résines.
+1. **H1 des fiches produit** : le nom de la variété (« White Widow »), sans le format, avec le type en surtitre (« Fleur CBD »). Le format reste visible dans le sélecteur. Fil d'Ariane aligné.
+2. **Sélecteur de format pour toutes les familles au poids** : résines et gammes ont maintenant leurs boutons 1 / 3 / 5 / 10 g comme les fleurs ; les autres formats du même produit ne sont plus proposés en « produits similaires ».
+3. **Bannière (LCP)** : versions WebP de 136 Ko (ordinateur, 1920 px) et 148 Ko (mobile), au lieu de 424 Ko et 339 Ko en JPEG (gardé en secours dans `<picture>`).
+4. **Texte de la bannière** : animations framer-motion remplacées par des animations CSS (`hero-fade-up`, `hero-zoom-out` dans `globals.css`). Le H1 s'affiche sans attendre le JavaScript.
+5. **Photos produit** : l'optimisation d'images Vercel renvoie 402 sur ce plan. `scripts/image-variants.mjs` (lancé avant `dev` et `build`) génère des WebP de 256, 640, 1080 et 1920 px dans `public/_img/` (ignoré par git), et `src/lib/image-loader.ts` les sert à `next/image` selon la taille affichée. Une vignette passe d'environ 180 Ko à 6 Ko (256 px) ou 32 Ko (640 px). Toute nouvelle image dans `public/images/` est prise en charge automatiquement au build.
 
 ---
 

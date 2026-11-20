@@ -1,27 +1,17 @@
-"use client";
-
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-const ease = [0.16, 1, 0.3, 1] as const;
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (delay: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, delay, ease },
-  }),
-};
+/** Apparition décalée, en CSS (globals.css) : le texte ne dépend pas de l'hydratation. */
+const delay = (seconds: number): CSSProperties => ({ animationDelay: `${seconds}s` });
 
 const HERO_ALT =
   "Fleurs de CBD posées sur une roche face à une vallée au coucher du soleil";
 
 /**
  * Art direction : 9:16 sur mobile, 21:9 dès la tablette paysage.
- * Les images sont servies telles quelles (images.unoptimized) : on référence
- * directement les fichiers, getImageProps ne produirait pas de srcSet.
+ * La bannière n'utilise pas next/image (art direction) : on référence
+ * directement les fichiers, en WebP (≈ 140 Ko) avec le JPEG en secours.
  */
 function HeroPicture({ src, mobileSrc }: { src?: string; mobileSrc?: string }) {
   if (src) {
@@ -35,7 +25,9 @@ function HeroPicture({ src, mobileSrc }: { src?: string; mobileSrc?: string }) {
   }
   return (
     <picture>
+      <source media="(min-width: 768px)" type="image/webp" srcSet="/images/hero/hero-desktop.webp" />
       <source media="(min-width: 768px)" srcSet="/images/hero/hero-desktop.jpg" />
+      <source type="image/webp" srcSet="/images/hero/hero-mobile.webp" />
       {/* eslint-disable-next-line @next/next/no-img-element -- <picture> pour l'art direction */}
       <img
         src="/images/hero/hero-mobile.jpg"
@@ -56,14 +48,9 @@ export function HeroBanner({ src, mobileSrc }: { src?: string; mobileSrc?: strin
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[560px] items-end overflow-hidden bg-sand h-[calc(100svh-6rem)] lg:h-[calc(100svh-6.5rem)] lg:min-h-[640px] lg:items-center"
     >
-      <motion.div
-        initial={{ scale: 1.06 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 1.8, ease }}
-        className="absolute inset-0 -z-10"
-      >
+      <div className="hero-zoom-out absolute inset-0 -z-10">
         <HeroPicture src={src} mobileSrc={mobileSrc} />
-      </motion.div>
+      </div>
 
       {/* Voile pour la lisibilité du texte */}
       <div
@@ -73,43 +60,18 @@ export function HeroBanner({ src, mobileSrc }: { src?: string; mobileSrc?: strin
 
       <div className="container-x pb-12 sm:pb-16 lg:pb-0">
         <div className="max-w-xl text-white lg:max-w-2xl">
-          <motion.p
-            custom={0.1}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="text-[11px] uppercase tracking-[0.22em] text-[#8fd18a]"
-          >
+          <p style={delay(0.1)} className="hero-fade-up text-[11px] uppercase tracking-[0.22em] text-[#8fd18a]">
             Le CBD naturellement différent
-          </motion.p>
-          <motion.h1
-            id="hero-title"
-            custom={0.2}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="mt-4 font-display text-[2.4rem] leading-[1.05] sm:text-5xl lg:text-[4rem]"
-          >
+          </p>
+          <h1 id="hero-title" style={delay(0.2)} className="hero-fade-up mt-4 font-display text-[2.4rem] leading-[1.05] sm:text-5xl lg:text-[4rem]">
             Des fleurs CBD qui ont
             <br />
             <span className="text-[#8fd18a]">de l&apos;impact.</span>
-          </motion.h1>
-          <motion.p
-            custom={0.32}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="mt-5 max-w-md text-[15px] leading-relaxed text-white/85 sm:text-base"
-          >
+          </h1>
+          <p style={delay(0.32)} className="hero-fade-up mt-5 max-w-md text-[15px] leading-relaxed text-white/85 sm:text-base">
             Fleurs et résines CBD de 1 à 10 g, du classique aux effets puissants. Livraison Colissimo offerte dès 70 €.
-          </motion.p>
-          <motion.div
-            custom={0.44}
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            className="mt-8 flex flex-col gap-3 sm:flex-row"
-          >
+          </p>
+          <div style={delay(0.44)} className="hero-fade-up mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/boutique"
               className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-medium text-foreground hover:bg-white/90"
@@ -123,7 +85,7 @@ export function HeroBanner({ src, mobileSrc }: { src?: string; mobileSrc?: strin
             >
               Notre démarche
             </Link>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -13,8 +13,10 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   images: {
-    // Vercel Image Optimization renvoie 402 sur ce plan — servir /public directement
-    unoptimized: true,
+    // Vercel Image Optimization renvoie 402 sur ce plan : variantes WebP
+    // pré-générées (scripts/image-variants.mjs) et servies par ce loader.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
   },
   async redirects() {
     return [

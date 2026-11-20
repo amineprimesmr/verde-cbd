@@ -21,7 +21,7 @@ import { FrequentlyBoughtTogether } from "@/components/shop/upsell/frequently-bo
 import { useCatalog } from "@/components/shop/upsell/use-catalog";
 import { CATEGORY_LABELS, type Product } from "@/types";
 import { productChips } from "@/lib/culture";
-import { categoryHref } from "@/lib/seo";
+import { categoryHref, productFamilyName, productTypeLabel } from "@/lib/seo";
 import {
   getProductBenefits,
   getProductFaqs,
@@ -92,6 +92,9 @@ export function ProductDetail({ product, relatedProducts, variants = [] }: Produ
   const differenceItems = getDifferenceItems();
   const usageSteps = getUsageSteps(product.category, product.tags.includes("fleur"));
 
+  // Le format est dans le sélecteur : le titre garde le nom de la variété (« White Widow »).
+  const displayName = variants.length > 1 ? productFamilyName(product.name) : product.name;
+
   const displayPrice = selectedPack.priceCents;
   const displayCompare = selectedPack.compareCents;
 
@@ -116,7 +119,7 @@ export function ProductDetail({ product, relatedProducts, variants = [] }: Produ
           {CATEGORY_LABELS[product.category]}
         </Link>
         <span className="mx-2">/</span>
-        <span className="text-foreground">{product.name}</span>
+        <span className="text-foreground">{displayName}</span>
       </nav>
 
       <div className="lg:mx-auto lg:grid lg:max-w-7xl lg:grid-cols-2 lg:gap-12 lg:px-8">
@@ -126,8 +129,11 @@ export function ProductDetail({ product, relatedProducts, variants = [] }: Produ
 
         <div className="lg:py-4">
           <div className="px-4 pt-3 pb-4">
-            <h1 className="font-display text-3xl leading-[1.1] text-foreground sm:text-4xl">
-              {product.name}
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+              {productTypeLabel(product)}
+            </p>
+            <h1 className="mt-1 font-display text-3xl leading-[1.1] text-foreground sm:text-4xl">
+              {displayName}
             </h1>
             {chips.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-1.5">
