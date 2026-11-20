@@ -30,7 +30,9 @@ function loadCatalog(): Promise<Product[]> {
  * Resynchronise au passage prix et stock du panier persisté.
  */
 export function useCatalog(initial?: Product[]): Product[] {
-  const [products, setProducts] = useState<Product[]>(initial ?? cache ?? []);
+  // Pas de cache au premier rendu : le serveur rend sans catalogue, le client doit faire pareil
+  // à l'hydratation. Le cache est appliqué juste après, dans l'effet.
+  const [products, setProducts] = useState<Product[]>(initial ?? []);
   const syncProducts = useCartStore((s) => s.syncProducts);
 
   useEffect(() => {

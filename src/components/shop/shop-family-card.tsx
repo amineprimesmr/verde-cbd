@@ -8,6 +8,7 @@ import { useCartStore } from "@/store/cart-store";
 import { cn, formatPrice } from "@/lib/utils";
 import type { Product } from "@/types";
 import { CATEGORY_LABELS } from "@/types";
+import { productChips } from "@/lib/culture";
 
 /** Nom de famille d'un produit au poids : « Caviar Haze · 10 g » → « Caviar Haze ». */
 export function familyName(product: Product): string {
@@ -41,9 +42,7 @@ export function ShopFamilyCard({
   const outOfStock = selected.stock <= 0;
   const href = `/produit/${selected.slug}`;
   const weighted = sorted.length > 1 || !!base.weight_grams;
-  const chips = base.tags.filter((t) =>
-    ["indoor", "boostee", "premium", "best-seller", "high-vibes", "high-mode", "no-limit", "pre-roll"].includes(t)
-  );
+  const chips = productChips(base);
 
   function handleAdd() {
     if (outOfStock) return;
@@ -81,8 +80,8 @@ export function ShopFamilyCard({
           {chips.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">
               {chips.map((c) => (
-                <span key={c} className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold uppercase text-primary">
-                  {c.replace("-", " ")}
+                <span key={c.tag} className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold uppercase text-primary">
+                  {c.label}
                 </span>
               ))}
             </div>

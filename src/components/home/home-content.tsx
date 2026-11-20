@@ -149,7 +149,7 @@ export function HomeContent({ bestSellers, newArrivals, categories }: HomeConten
             <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-sand lg:aspect-[16/11]">
               <Image
                 src="/images/lifestyle/about.jpg"
-                alt="Plants de chanvre cultivés en lumière naturelle"
+                alt="Laboratoire de contrôle qualité : balance de précision, microscope et échantillons de fleurs CBD"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover"
