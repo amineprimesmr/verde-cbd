@@ -100,12 +100,13 @@ Note : Google n'affiche plus le champ de recherche de sitelinks depuis fin 2024 
 - Propriété **Domaine** `sc-domain:impactflower.fr` créée sur le compte Google d'Amine, validée par un enregistrement TXT `google-site-verification=…` ajouté au DNS Vercel (ne pas le supprimer, sinon la propriété perd sa validation).
 - Sitemap `https://impactflower.fr/sitemap.xml` soumis : « Opération effectuée », 47 pages découvertes.
 - Avant ces démarches, **aucune page n'était connue de Google**, pas même l'accueil.
-- Indexation prioritaire demandée pour `/`, `/fleurs-cbd`, `/resine-cbd`, `/cbd-pas-cher`, `/cbd-puissant`, `/varietes-cbd` et `/produit/fleur-amnesia-haze-indoor-1g`. La demande suivante (White Widow) a été refusée : limite quotidienne de Google. Les autres pages viendront par le sitemap ; on peut redemander White Widow, Caviar Haze, Strawberry et Moonrock les jours suivants (Inspection de l'URL → Demander une indexation).
+- Indexation prioritaire demandée pour `/`, `/fleurs-cbd`, `/resine-cbd`, `/cbd-pas-cher`, `/cbd-puissant`, `/varietes-cbd` et `/produit/fleur-amnesia-haze-indoor-1g`. La demande suivante a d'abord été refusée (limite quotidienne de Google), puis White Widow, Caviar Haze, Strawberry et Moonrock ont été demandées le même jour en fin d'après-midi. Les autres pages viendront par le sitemap.
 - À suivre dans 1 à 2 semaines : rapports « Pages » (les variantes doivent apparaître en « Autre page avec balise canonique correcte »), « Fiches produit » et « Extraits de produits ».
 
 ### Bing Webmaster Tools — fait le 20 nov. 2026
 - Compte créé avec le compte Google d'Amine, site `https://impactflower.fr/` importé depuis Search Console (vérifié par l'import, accès Search Console en lecture seule). Les 4 autres sites de la Search Console n'ont pas été importés.
 - Sitemap `https://impactflower.fr/sitemap.xml` soumis à la main (l'import ne l'avait pas repris) : statut « Processing » le 20 nov. Revenir sous quelques jours vérifier « Success » et le nombre d'URL découvertes.
+- Les 47 URL du sitemap ont aussi été soumises directement (outil « URL Submission », quota 100 par jour) le 20 nov.
 - Cookies facultatifs de Bing refusés. Bing alimente aussi plusieurs moteurs de réponses IA ; IndexNow est disponible dans le même outil si l'on veut notifier les nouvelles pages automatiquement.
 
 ### Vercel
