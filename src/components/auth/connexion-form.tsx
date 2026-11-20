@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { AuthTrustHeader } from "@/components/auth/auth-trust-header";
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 
 const inputClass =
   "h-[52px] w-full rounded-[10px] border border-[#d9d9d9] bg-white px-4 pr-14 text-[15px] text-black placeholder:text-[#999] focus:border-black focus:outline-none focus:ring-1 focus:ring-black/10";
@@ -51,28 +51,17 @@ export function ConnexionForm() {
       return;
     }
 
-    const supabase = createClient();
-    const redirectTo = `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(redirect)}`;
-
-    const { error: otpError } = await supabase.auth.signInWithOtp({
-      email: trimmed,
-      options: {
-        shouldCreateUser: true,
-        emailRedirectTo: redirectTo,
-        data: {
-          marketing_opt_in: marketingOptIn,
-        },
-      },
-    });
+    const res = await fetch("/api/auth/lien", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: trimmed, redirect, marketing_opt_in: marketingOptIn }),
+    }).catch(() => null);
+    const data = (await res?.json().catch(() => null)) as { error?: string } | null;
 
     setLoading(false);
 
-    if (otpError) {
-      setError(
-        /rate limit/i.test(otpError.message)
-          ? "Trop de tentatives. Réessayez dans quelques minutes."
-          : "Impossible d'envoyer le lien. Vérifiez votre e-mail et réessayez."
-      );
+    if (!res?.ok) {
+      setError(data?.error ?? "Impossible d'envoyer le lien. Vérifiez votre e-mail et réessayez.");
       return;
     }
 

@@ -141,6 +141,30 @@ export async function sendShippingEmail(params: {
   if (result.error) console.error("Shipping email failed:", result.error.message);
 }
 
+/** Lien de connexion (remplace l'e-mail intégré de Supabase). Renvoie false en cas d'échec. */
+export async function sendLoginLinkEmail(params: { to: string; url: string }): Promise<boolean> {
+  const resend = getResend();
+  if (!resend) return false;
+  const result = await resend.emails.send({
+    from: FROM_EMAIL,
+    to: params.to,
+    subject: "Votre lien de connexion — Impact Flower",
+    html: `
+      <div style="font-family:sans-serif;max-width:480px;margin:0 auto;">
+        <h1 style="font-size:20px;">Connexion à Impact Flower</h1>
+        <p>Cliquez sur le bouton pour vous connecter. Le lien est valable une heure et ne sert qu'une fois.</p>
+        <p style="margin:24px 0;"><a href="${escapeHtml(params.url)}" style="background:#1f4d2e;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;">Me connecter</a></p>
+        <p style="color:#666;font-size:13px;">Vous n'avez rien demandé ? Ignorez cet e-mail, personne ne pourra se connecter sans ce lien.</p>
+      </div>
+    `,
+  });
+  if (result.error) {
+    console.error("Login link email failed:", result.error.message);
+    return false;
+  }
+  return true;
+}
+
 export async function sendContactNotificationEmail(params: {
   name: string;
   email: string;
