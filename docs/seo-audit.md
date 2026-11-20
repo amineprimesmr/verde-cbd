@@ -105,8 +105,10 @@ L'autre session refait les images, la bannière et `product-detail.tsx`. Pour é
 - Indexation prioritaire demandée pour `/`, `/fleurs-cbd`, `/resine-cbd`, `/cbd-pas-cher`, `/cbd-puissant`, `/varietes-cbd` et `/produit/fleur-amnesia-haze-indoor-1g`. La demande suivante (White Widow) a été refusée : limite quotidienne de Google. Les autres pages viendront par le sitemap ; on peut redemander White Widow, Caviar Haze, Strawberry et Moonrock les jours suivants (Inspection de l'URL → Demander une indexation).
 - À suivre dans 1 à 2 semaines : rapports « Pages » (les variantes doivent apparaître en « Autre page avec balise canonique correcte »), « Fiches produit » et « Extraits de produits ».
 
-### Bing Webmaster Tools — en attente de l'accord d'Amine
-- Il faut créer un compte Webmaster Tools (connexion Google ou Microsoft), puis « Importer depuis Google Search Console » : le site et le sitemap sont repris automatiquement. Bing alimente aussi plusieurs moteurs de réponses IA.
+### Bing Webmaster Tools — fait le 20 nov. 2026
+- Compte créé avec le compte Google d'Amine, site `https://impactflower.fr/` importé depuis Search Console (vérifié par l'import, accès Search Console en lecture seule). Les 4 autres sites de la Search Console n'ont pas été importés.
+- Sitemap `https://impactflower.fr/sitemap.xml` soumis à la main (l'import ne l'avait pas repris) : statut « Processing » le 20 nov. Revenir sous quelques jours vérifier « Success » et le nombre d'URL découvertes.
+- Cookies facultatifs de Bing refusés. Bing alimente aussi plusieurs moteurs de réponses IA ; IndexNow est disponible dans le même outil si l'on veut notifier les nouvelles pages automatiquement.
 
 ### Vercel
 - La redirection `www` → domaine nu (308) est en place dans le code et vérifiée en production ; une redirection au niveau du domaine Vercel serait redondante.
