@@ -69,7 +69,7 @@ export function ConnexionForm() {
 
     if (otpError) {
       setError(
-        otpError.message === "Email rate limit exceeded"
+        /rate limit/i.test(otpError.message)
           ? "Trop de tentatives. Réessayez dans quelques minutes."
           : "Impossible d'envoyer le lien. Vérifiez votre e-mail et réessayez."
       );

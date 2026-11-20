@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS public.admin_emails (
 );
 ALTER TABLE public.admin_emails ENABLE ROW LEVEL SECURITY; -- aucune politique : invisible depuis le site
 
-INSERT INTO public.admin_emails (email) VALUES ('sylvain.pigeont@gmx.fr') ON CONFLICT DO NOTHING;
+INSERT INTO public.admin_emails (email) VALUES ('sylvain.pigeon@gmx.fr') ON CONFLICT DO NOTHING;
 
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER AS $$
