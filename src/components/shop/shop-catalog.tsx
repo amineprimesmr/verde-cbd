@@ -17,6 +17,10 @@ interface ShopCatalogProps {
   activeSubcategory?: VapeSubcategory;
   query?: string;
   sort?: string;
+  /** Titre H1 et chapô propres à une page catégorie (SEO). */
+  heading?: string;
+  intro?: string;
+  eyebrow?: string;
 }
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -29,6 +33,9 @@ export function ShopCatalog({
   activeSubcategory,
   query,
   sort,
+  heading,
+  intro: introOverride,
+  eyebrow = "Boutique",
 }: ShopCatalogProps) {
   const current = useMemo<ShopQuery>(
     () => ({ category: activeCategory, subcategory: activeSubcategory, q: query, sort }),
@@ -38,10 +45,11 @@ export function ShopCatalog({
   const activeCat = categories.find((c) => c.id === activeCategory);
   const title = query
     ? "Résultats de recherche"
-    : activeCat?.name ?? "Tous nos produits";
+    : heading ?? activeCat?.name ?? "Tous nos produits";
   const intro = query
     ? null
-    : activeCat?.description ??
+    : introOverride ??
+      activeCat?.description ??
       "Fleurs, résines, pre-rolls et accessoires CBD, de 1 à 10 g.";
 
   // Un produit = une carte : les formats (1 g, 3 g…) sont choisis sur la carte.
@@ -60,7 +68,7 @@ export function ShopCatalog({
   return (
     <div className="pb-32 lg:pb-24">
       <header className="container-x pb-8 pt-10 sm:pt-14 lg:pb-10 lg:pt-16">
-        <p className="eyebrow">Boutique</p>
+        <p className="eyebrow">{eyebrow}</p>
         <h1 className="mt-3 font-display text-[2.25rem] leading-[1.05] text-foreground sm:text-5xl lg:text-6xl">
           {title}
         </h1>

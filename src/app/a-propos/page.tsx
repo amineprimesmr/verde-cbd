@@ -4,12 +4,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageIntro } from "@/components/layout/page-intro";
 import { TrustBar } from "@/components/layout/trust-bar";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Notre histoire",
+export const metadata: Metadata = pageMetadata({
+  title: "Notre histoire : une boutique CBD exigeante",
   description:
-    "Impact Flower sélectionne des fleurs et résines CBD premium, de 1 à 10 g, livrées en France, Belgique et Suisse.",
-};
+    "Impact Flower sélectionne des fleurs CBD et résines CBD pour leur profil aromatique et la régularité de leurs lots, de 1 à 10 g, livrées en France, Belgique et Suisse.",
+  path: "/a-propos",
+});
 
 const PILLARS = [
   {

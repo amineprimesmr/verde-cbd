@@ -3,8 +3,10 @@ import { redirect } from "next/navigation";
 import { Package, MapPin, User, LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
+import type { Metadata } from "next";
+import { NOINDEX } from "@/lib/seo";
 
-export const metadata = { title: "Mon compte" };
+export const metadata: Metadata = { title: "Mon compte", robots: NOINDEX };
 
 export default async function ComptePage() {
   const supabase = await createClient();

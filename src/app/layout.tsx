@@ -4,6 +4,14 @@ import "./globals.css";
 import { AgeGate } from "@/components/layout/age-gate";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { AGE_GATE_INIT_SCRIPT } from "@/lib/age-gate";
+import { JsonLd } from "@/components/seo/json-ld";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -19,33 +27,37 @@ const display = Space_Grotesk({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const HOME_TITLE = "Impact Flower — Boutique CBD en ligne : fleurs & résines CBD";
+const HOME_DESCRIPTION =
+  "Fleurs CBD, résines CBD et accessoires de 1 à 10 g. THC ≤ 0,3 %, expédition le jour même avant 14 h, livraison Colissimo 48-72 h offerte dès 70 €.";
 
 export const metadata: Metadata = {
-  robots: { index: true, follow: true },
   metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
-    default: "Impact Flower — Fleurs & résines CBD premium",
-    template: "%s | Impact Flower",
+    default: HOME_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Découvrez notre sélection de fleurs et pre-rolls CBD, résines et accessoires.",
-  keywords: ["CBD", "pre-roll CBD", "résine CBD", "vape CBD", "e-liquide CBD", "chanvre", "France"],
+  description: HOME_DESCRIPTION,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  formatDetection: { telephone: false },
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    siteName: "Impact Flower",
-    title: "Impact Flower — Fleurs & résines CBD premium",
-    description:
-      "Fleurs, pre-rolls, résines et accessoires CBD. Livraison offerte dès 70 €.",
-    images: [{ url: "/images/hero/hero-desktop.jpg" }],
+    siteName: SITE_NAME,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [{ url: DEFAULT_OG_IMAGE }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Impact Flower — Fleurs & résines CBD premium",
-    description:
-      "Fleurs, pre-rolls, résines et accessoires CBD. Livraison offerte dès 70 €.",
-    images: ["/images/hero/hero-desktop.jpg"],
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -58,6 +70,7 @@ export default function RootLayout({
     <html lang="fr" className={`${poppins.variable} ${display.variable} h-full scroll-smooth`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: AGE_GATE_INIT_SCRIPT }} />
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       </head>
       <body className="flex min-h-full flex-col antialiased">
         <SiteChrome>{children}</SiteChrome>

@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import { ConnexionForm } from "@/components/auth/connexion-form";
+import type { Metadata } from "next";
+import { NOINDEX } from "@/lib/seo";
 
-export const metadata = {
-  title: "Se connecter",
-};
+export const metadata: Metadata = { title: "Se connecter", robots: NOINDEX };
 
 function ConnexionFallback() {
   return (

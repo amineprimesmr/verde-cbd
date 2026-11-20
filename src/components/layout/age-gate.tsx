@@ -62,6 +62,8 @@ export function AgeGate() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="age-gate-title"
+      // Hors des extraits Google : le texte de la modale n'est pas le contenu de la page.
+      data-nosnippet=""
       className="age-gate fixed inset-0 z-[1000] overflow-y-auto bg-foreground/70 backdrop-blur-md"
     >
       <div className="flex min-h-full items-center justify-center p-4">

@@ -5,8 +5,10 @@ import { createClient } from "@/lib/supabase/server";
 import { formatPrice } from "@/lib/utils";
 import { ORDER_STATUS_LABELS, type OrderStatus } from "@/types";
 import { Badge } from "@/components/ui/badge";
+import type { Metadata } from "next";
+import { NOINDEX } from "@/lib/seo";
 
-export const metadata = { title: "Administration" };
+export const metadata: Metadata = { title: "Administration", robots: NOINDEX };
 
 export default async function AdminDashboard() {
   const supabase = await createClient();

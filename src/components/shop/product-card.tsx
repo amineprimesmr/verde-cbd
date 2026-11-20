@@ -79,7 +79,7 @@ export function ProductCard({
         <Link href={href} className="absolute inset-0 block" tabIndex={-1} aria-hidden>
           <Image
             src={primary}
-            alt=""
+            alt={product.name}
             fill
             preload={priority}
             sizes={sizes}

@@ -4,8 +4,10 @@ import { createClient } from "@/lib/supabase/server";
 import { formatPrice, formatDate } from "@/lib/utils";
 import { ORDER_STATUS_LABELS, type Order, type OrderStatus } from "@/types";
 import { Badge } from "@/components/ui/badge";
+import type { Metadata } from "next";
+import { NOINDEX } from "@/lib/seo";
 
-export const metadata = { title: "Mes commandes" };
+export const metadata: Metadata = { title: "Mes commandes", robots: NOINDEX };
 
 export default async function CommandesPage() {
   const supabase = await createClient();

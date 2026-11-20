@@ -1,6 +1,13 @@
 import { LegalLayout } from "@/components/layout/legal-layout";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Mentions légales" };
+export const metadata: Metadata = pageMetadata({
+  title: "Mentions légales",
+  description:
+    "Mentions légales du site impactflower.fr, édité par PIGEON & CO : éditeur, hébergeur et conformité des produits CBD vendus.",
+  path: "/mentions-legales",
+});
 
 export default function MentionsLegalesPage() {
   return (

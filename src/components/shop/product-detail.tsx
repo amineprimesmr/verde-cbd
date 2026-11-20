@@ -20,6 +20,7 @@ import { useCartStore } from "@/store/cart-store";
 import { FrequentlyBoughtTogether } from "@/components/shop/upsell/frequently-bought-together";
 import { useCatalog } from "@/components/shop/upsell/use-catalog";
 import { CATEGORY_LABELS, type Product } from "@/types";
+import { categoryHref } from "@/lib/seo";
 import {
   getProductBenefits,
   getProductFaqs,
@@ -103,7 +104,7 @@ export function ProductDetail({ product, relatedProducts, variants = [] }: Produ
         <Link href="/boutique" className="hover:text-foreground">Boutique</Link>
         <span className="mx-2">/</span>
         <Link
-          href={`/boutique?category=${product.category}`}
+          href={categoryHref(product.category)}
           className="hover:text-foreground"
         >
           {CATEGORY_LABELS[product.category]}
@@ -192,7 +193,7 @@ export function ProductDetail({ product, relatedProducts, variants = [] }: Produ
             <div className="flex items-end justify-between gap-4">
               <h2 className="text-lg font-bold text-foreground sm:text-xl">Vous aimerez aussi</h2>
               <Link
-                href={`/boutique?category=${product.category}`}
+                href={categoryHref(product.category)}
                 className="text-sm text-foreground/60 underline underline-offset-2 hover:text-foreground"
               >
                 Tout voir
