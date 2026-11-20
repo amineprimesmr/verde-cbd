@@ -20,6 +20,7 @@ import { useCartStore } from "@/store/cart-store";
 import { FrequentlyBoughtTogether } from "@/components/shop/upsell/frequently-bought-together";
 import { useCatalog } from "@/components/shop/upsell/use-catalog";
 import { CATEGORY_LABELS, type Product } from "@/types";
+import { productChips } from "@/lib/culture";
 import { categoryHref } from "@/lib/seo";
 import {
   getProductBenefits,
@@ -79,7 +80,12 @@ export function ProductDetail({ product, relatedProducts, variants = [] }: Produ
     (b) => !HEALTH_CLAIM.test(b.label)
   );
   const faqs = getProductFaqs(product.category, product.tags.includes("fleur"));
-  const accordionItems = getAccordionSections(product);
+  // La description est affichée sous le titre : pas de doublon dans l'accordéon.
+  const accordionItems = getAccordionSections(product).filter((item) => item.id !== "description");
+  const chips = productChips(product);
+  // Les taux sont repris dans la ligne d'infos : on les retire de la fin du texte.
+  const description = product.description.replace(/\s*(?:CBD [\d,]+ %, )?THC < 0,3 %\.?\s*$/, "");
+  const thcCompliant = /THC < 0,3/.test(product.description);
   const brutalistItems = getBrutalistAccordions(product).filter(
     (item) => !["studies", "references"].includes(item.id) && !HEALTH_CLAIM.test(item.content)
   );
@@ -123,10 +129,26 @@ export function ProductDetail({ product, relatedProducts, variants = [] }: Produ
             <h1 className="font-display text-3xl leading-[1.1] text-foreground sm:text-4xl">
               {product.name}
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-foreground/70">
-              {product.short_description}.
-              {product.cbd_percent > 0 && ` CBD ${product.cbd_percent} %. THC : ${product.thc_percent} %.`}
-              {product.coa_url && " Certificat d'analyse disponible."}
+            {chips.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {chips.map((c) => (
+                  <span
+                    key={c.tag}
+                    className="rounded-md bg-accent-soft px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary"
+                  >
+                    {c.label}
+                  </span>
+                ))}
+              </div>
+            )}
+            <p className="mt-3 text-[15px] leading-relaxed text-foreground/80">
+              {description}
+            </p>
+            <p className="mt-2 text-sm text-foreground/60">
+              {product.short_description.replace(/\s·\s[\d,.]+\s?g$/, "")}
+              {product.cbd_percent > 0 && ` · CBD ${product.cbd_percent} %`}
+              {thcCompliant && " · THC < 0,3 %"}
+              {product.coa_url && " · Certificat d'analyse disponible"}
             </p>
           </div>
 

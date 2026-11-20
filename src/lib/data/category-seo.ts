@@ -93,7 +93,7 @@ export const CATEGORY_SEO: CategorySeoContent[] = [
       {
         title: "Résine CBD, hash et Moonrock",
         paragraphs: [
-          "La résine de CBD, aussi appelée hash CBD, est obtenue à partir des trichomes du chanvre, puis pressée. Notre Libanais rouge est pressé à la main ; la Marocaine Ounas Edin offre un profil terreux et boisé ; les résines High Vibes et High Mode se distinguent par leur texture, mousseuse ou grasse et malléable.",
+          "La résine de CBD, aussi appelée hash CBD, est obtenue à partir des trichomes du chanvre, puis pressée. Notre Libanais rouge est pressé à la main ; la Marocaine Ounas Edin offre un profil terreux et boisé ; les résines High Vibes et High Mode se distinguent par leur texture, sableuse ou grasse et malléable.",
           "La Moonrock Green est une fleur de CBD française cultivée en intérieur, enrobée de wax et de pollen de CBD : son taux de CBD annoncé atteint 50 %.",
         ],
       },

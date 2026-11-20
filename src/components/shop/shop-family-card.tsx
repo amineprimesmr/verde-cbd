@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
@@ -8,6 +8,7 @@ import { useCartStore } from "@/store/cart-store";
 import { cn, formatPrice } from "@/lib/utils";
 import type { Product } from "@/types";
 import { CATEGORY_LABELS } from "@/types";
+import { productChips } from "@/lib/culture";
 
 /** Nom de famille d'un produit au poids : « Caviar Haze · 10 g » → « Caviar Haze ». */
 export function familyName(product: Product): string {
@@ -41,9 +42,10 @@ export function ShopFamilyCard({
   const outOfStock = selected.stock <= 0;
   const href = `/produit/${selected.slug}`;
   const weighted = sorted.length > 1 || !!base.weight_grams;
-  const chips = base.tags.filter((t) =>
-    ["indoor", "boostee", "premium", "best-seller", "high-vibes", "high-mode", "no-limit", "pre-roll"].includes(t)
-  );
+  const chips = productChips(base);
+  const gallery = base.images.length > 0 ? base.images : [base.image_url];
+  const [slide, setSlide] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   function handleAdd() {
     if (outOfStock) return;
@@ -54,21 +56,72 @@ export function ShopFamilyCard({
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
-      <Link href={href} className="relative block aspect-square overflow-hidden bg-white">
-        <Image
-          src={base.images[0] ?? base.image_url}
-          alt={familyName(base)}
-          fill
-          preload={priority}
-          sizes={sizes}
-          className="object-cover transition-transform duration-700 hover:scale-[1.03]"
-        />
+      <div className="relative aspect-square overflow-hidden bg-white">
+        <Link href={href} className="block h-full">
+          {gallery.length > 1 ? (
+            // Plusieurs photos : on fait glisser (mobile) ou on clique sur les points (ordinateur).
+            <div
+              ref={trackRef}
+              onScroll={(e) => {
+                const el = e.currentTarget;
+                setSlide(Math.round(el.scrollLeft / el.clientWidth));
+              }}
+              className="flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {gallery.map((src, i) => (
+                <div key={src} className="relative h-full w-full shrink-0 snap-center">
+                  <Image
+                    src={src}
+                    alt={i === 0 ? familyName(base) : `${familyName(base)}, photo ${i + 1}`}
+                    fill
+                    preload={priority && i === 0}
+                    sizes={sizes}
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <Image
+              src={gallery[0]}
+              alt={familyName(base)}
+              fill
+              preload={priority}
+              sizes={sizes}
+              className="object-cover transition-transform duration-700 hover:scale-[1.03]"
+            />
+          )}
+        </Link>
+        {gallery.length > 1 && (
+          <div className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-1">
+            {gallery.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                aria-label={`Photo ${i + 1}`}
+                aria-current={i === slide}
+                onClick={() => {
+                  const el = trackRef.current;
+                  if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+                }}
+                className="p-1"
+              >
+                <span
+                  className={cn(
+                    "block h-1.5 rounded-full transition-all",
+                    i === slide ? "w-4 bg-primary" : "w-1.5 bg-foreground/25"
+                  )}
+                />
+              </button>
+            ))}
+          </div>
+        )}
         {base.cbd_percent > 0 && (
-          <span className="absolute bottom-2.5 right-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-primary shadow-sm">
+          <span className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-primary shadow-sm">
             CBD {base.cbd_percent} %
           </span>
         )}
-      </Link>
+      </div>
 
       <div className="flex flex-1 flex-col gap-3 p-3 sm:p-4">
         <div>
@@ -81,8 +134,8 @@ export function ShopFamilyCard({
           {chips.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">
               {chips.map((c) => (
-                <span key={c} className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold uppercase text-primary">
-                  {c.replace("-", " ")}
+                <span key={c.tag} className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold uppercase text-primary">
+                  {c.label}
                 </span>
               ))}
             </div>

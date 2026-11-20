@@ -51,7 +51,7 @@ export default function AProposPage() {
         <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-sand sm:aspect-[16/9]">
           <Image
             src="/images/lifestyle/about.jpg"
-            alt="Bocaux de fleurs de CBD en lumière naturelle"
+            alt="Laboratoire de contrôle qualité : balance de précision, microscope et échantillons de fleurs CBD"
             fill
             preload
             sizes="(max-width: 1408px) 100vw, 1328px"
