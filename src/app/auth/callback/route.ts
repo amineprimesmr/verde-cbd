@@ -17,6 +17,7 @@ export async function GET(request: Request) {
     return NextResponse.redirect(`${origin}/connexion?error=auth`);
   }
 
-  const safeRedirect = redirect.startsWith("/") ? redirect : "/compte";
+  // « //site.com » commence aussi par « / » : on refuse les URL protocolaires.
+  const safeRedirect = /^\/(?![/\\])/.test(redirect) ? redirect : "/compte";
   return NextResponse.redirect(`${origin}${safeRedirect}`);
 }

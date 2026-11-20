@@ -151,7 +151,7 @@ export async function POST(request: Request) {
               currency: "EUR",
               value: (totals.total / 100).toFixed(2),
             },
-            description: `Commande ${orderNumber} — CBD`,
+            description: `Commande ${orderNumber} — Impact Flower`,
             redirectUrl: `${siteUrl}/commande/${orderNumber}?token=${orderToken}`,
             webhookUrl: `${siteUrl}/api/webhooks/mollie`,
             metadata: { order_number: orderNumber, order_id: orderId ?? "" },
