@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { getProductBySlug, getProducts } from "@/lib/data/products";
 import { STATIC_PRODUCTS } from "@/lib/data/catalog";
 import { getProductFaqs } from "@/lib/data/product-page-content";
-import { COMMERCE_ENABLED } from "@/lib/commerce";
 import { ProductDetail } from "@/components/shop/product-detail";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
@@ -32,9 +31,8 @@ interface PageProps {
  * notFound(), donc un slug inconnu renvoie un vrai 404 (et non un 200 noindex).
  */
 
-/** Catalogue statique : toutes les fiches sont prégénérées au build. */
+/** Toutes les fiches du catalogue sont prégénérées au build (mêmes slugs en base). */
 export function generateStaticParams() {
-  if (COMMERCE_ENABLED) return [];
   return STATIC_PRODUCTS.filter((p) => p.is_active).map((p) => ({ slug: p.slug }));
 }
 
@@ -143,3 +141,6 @@ export default async function ProductPage({ params }: PageProps) {
     </>
   );
 }
+
+/** Prix et stock viennent de la base en mode vente : page régénérée au plus toutes les 60 s. */
+export const revalidate = 60;

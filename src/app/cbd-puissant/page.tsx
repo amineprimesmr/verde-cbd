@@ -19,3 +19,6 @@ export function generateMetadata({ searchParams }: PageProps): Promise<Metadata>
 export default function Page({ searchParams }: PageProps) {
   return <CategoryLanding content={content} searchParams={searchParams} />;
 }
+
+/** Prix et stock viennent de la base en mode vente : page régénérée au plus toutes les 60 s. */
+export const revalidate = 60;

@@ -6,6 +6,23 @@ import {
 } from "@/lib/data/catalog";
 import { isSupabaseConfigured, withTimeout } from "@/lib/supabase/config";
 import { COMMERCE_ENABLED } from "@/lib/commerce";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/types/database";
+
+/**
+ * Le catalogue est public : lecture avec la clé anonyme, sans cookies. Les pages
+ * restent ainsi générées statiquement (ISR) au lieu d'être rendues à chaque visite.
+ */
+function publicClient() {
+  return createSupabaseClient<Database>(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }
+  );
+}
+
+// Le build génère des dizaines de pages en parallèle : délai plus large.
+const DB_TIMEOUT_MS = process.env.NEXT_PHASE === "phase-production-build" ? 15000 : 3000;
 
 function isAllowedProduct(product: Product): boolean {
   return !/h4[-\s]?cbd|h2[-\s]?cbd|hhc|thcp|puff|jetable/i.test(
@@ -83,8 +100,7 @@ async function fetchProductsFromDb(options?: {
   if (!COMMERCE_ENABLED || !isSupabaseConfigured()) return null;
 
   try {
-    const { createClient } = await import("@/lib/supabase/server");
-    const supabase = await createClient();
+    const supabase = publicClient();
     let query = supabase
       .from("products")
       .select("*")
@@ -108,7 +124,7 @@ async function fetchProductsFromDb(options?: {
 
     const result = await withTimeout(
       query.then((response) => response),
-      1500,
+      DB_TIMEOUT_MS,
       null
     );
 
@@ -137,8 +153,7 @@ export const getProducts = cache(async (options?: {
 export const getProductBySlug = cache(async (slug: string): Promise<Product | null> => {
   if (COMMERCE_ENABLED && isSupabaseConfigured()) {
     try {
-      const { createClient } = await import("@/lib/supabase/server");
-      const supabase = await createClient();
+      const supabase = publicClient();
       const query = supabase
         .from("products")
         .select("*")
@@ -148,7 +163,7 @@ export const getProductBySlug = cache(async (slug: string): Promise<Product | nu
 
       const result = await withTimeout(
         query.then((response) => response),
-        1500,
+        DB_TIMEOUT_MS,
         null
       );
 
@@ -172,8 +187,7 @@ export async function getShippingRates(
 
   if (isSupabaseConfigured()) {
     try {
-      const { createClient } = await import("@/lib/supabase/server");
-      const supabase = await createClient();
+      const supabase = publicClient();
       const query = supabase
         .from("shipping_rates")
         .select("*")
@@ -181,7 +195,7 @@ export async function getShippingRates(
 
       const result = await withTimeout(
         query.then((response) => response),
-        1500,
+        DB_TIMEOUT_MS,
         null
       );
 

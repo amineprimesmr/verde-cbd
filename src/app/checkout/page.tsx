@@ -22,3 +22,6 @@ export default async function CheckoutPage() {
     />
   );
 }
+
+/** Prix et stock viennent de la base en mode vente : page régénérée au plus toutes les 60 s. */
+export const revalidate = 60;
