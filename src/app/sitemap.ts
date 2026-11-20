@@ -1,44 +1,50 @@
 import type { MetadataRoute } from "next";
-import { getProducts, CATEGORIES } from "@/lib/data/products";
+import { getProducts } from "@/lib/data/products";
+import { CATEGORY_SEO } from "@/lib/data/category-seo";
+import { absoluteUrl, canonicalVariant, groupFamilies, productPath } from "@/lib/seo";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+type Entry = MetadataRoute.Sitemap[number];
 
-const STATIC_ROUTES = [
-  "",
-  "/boutique",
-  "/a-propos",
-  "/contact",
-  "/faq",
-  "/livraison",
-  "/cgv",
-  "/mentions-legales",
-  "/politique-confidentialite",
-  "/politique-cookies",
+const PAGES: { path: string; priority: number; changeFrequency: Entry["changeFrequency"] }[] = [
+  { path: "/", priority: 1, changeFrequency: "daily" },
+  { path: "/boutique", priority: 0.8, changeFrequency: "daily" },
+  ...CATEGORY_SEO.map((c) => ({ path: c.path, priority: 0.9, changeFrequency: "weekly" as const })),
+  { path: "/cbd-pas-cher", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/varietes-cbd", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/livraison", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/a-propos", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/contact", priority: 0.4, changeFrequency: "yearly" },
+  { path: "/cgv", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/mentions-legales", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/politique-confidentialite", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/politique-cookies", priority: 0.2, changeFrequency: "yearly" },
 ];
 
+/**
+ * Seules les URL canoniques figurent dans le sitemap : une fiche par famille
+ * de produits (le plus petit format), les autres formats y renvoient.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await getProducts();
 
-  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
-    url: `${SITE_URL}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" ? "daily" : "weekly",
-    priority: route === "" ? 1 : 0.6,
+  const pages: MetadataRoute.Sitemap = PAGES.map(({ path, priority, changeFrequency }) => ({
+    url: absoluteUrl(path),
+    changeFrequency,
+    priority,
   }));
 
-  const categoryEntries: MetadataRoute.Sitemap = CATEGORIES.map((category) => ({
-    url: `${SITE_URL}/boutique?categorie=${category.id}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
+  const productEntries: MetadataRoute.Sitemap = groupFamilies(products).map((variants) => {
+    const lead = canonicalVariant(variants);
+    const images = (lead.images.length > 0 ? lead.images : [lead.image_url]).filter(Boolean);
+    return {
+      url: absoluteUrl(productPath(lead)),
+      lastModified: lead.created_at ? new Date(lead.created_at) : undefined,
+      changeFrequency: "weekly",
+      priority: 0.7,
+      images: images.map(absoluteUrl),
+    };
+  });
 
-  const productEntries: MetadataRoute.Sitemap = products.map((product) => ({
-    url: `${SITE_URL}/produit/${product.slug}`,
-    lastModified: product.created_at ? new Date(product.created_at) : new Date(),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
-
-  return [...staticEntries, ...categoryEntries, ...productEntries];
+  return [...pages, ...productEntries];
 }

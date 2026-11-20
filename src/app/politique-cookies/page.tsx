@@ -1,6 +1,13 @@
 import { LegalLayout } from "@/components/layout/legal-layout";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Politique de cookies" };
+export const metadata: Metadata = pageMetadata({
+  title: "Politique de cookies",
+  description:
+    "Cookies utilisés sur impactflower.fr, dont le cookie de vérification de l’âge, et comment les gérer.",
+  path: "/politique-cookies",
+});
 
 export default function CookiesPage() {
   return (

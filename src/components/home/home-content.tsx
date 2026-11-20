@@ -10,6 +10,8 @@ import { TrustBar } from "@/components/layout/trust-bar";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { FadeIn, Stagger, StaggerItem } from "@/components/ui/motion";
 import type { Product, ProductCategory } from "@/types";
+import { HOME_FAQ } from "@/lib/data/home-faq";
+import { categoryHref } from "@/lib/seo";
 
 const CATEGORY_IMAGES: Record<ProductCategory, string> = {
   fleurs: "/images/categories/fleurs.jpg",
@@ -19,24 +21,6 @@ const CATEGORY_IMAGES: Record<ProductCategory, string> = {
   accessoires: "/images/categories/accessoires.jpg",
 };
 
-const HOME_FAQ = [
-  {
-    q: "Le CBD est-il légal en France ?",
-    a: "Oui. Les produits à base de CBD sont autorisés en France dès lors que leur taux de THC total est inférieur ou égal à 0,3 %. Tous nos produits respectent ce seuil.",
-  },
-  {
-    q: "Le CBD fait-il planer ?",
-    a: "Non. Le CBD n'est pas psychotrope. La teneur en THC de nos produits est bien trop faible pour produire un effet planant.",
-  },
-  {
-    q: "Sous quel délai vais-je recevoir ma commande ?",
-    a: "Les commandes payées avant 14 h sont expédiées le jour même (jours ouvrés). Comptez 48 à 72 h en Colissimo (4,90 €, offert dès 70 €) — toujours dans un colis neutre.",
-  },
-  {
-    q: "Dans quels pays livrez-vous ?",
-    a: "En France métropolitaine (Colissimo 4,90 €, offert dès 70 €), en Belgique (9,90 €) et en Suisse (14,90 €, droits de douane éventuels à la charge du destinataire).",
-  },
-];
 
 interface HomeContentProps {
   bestSellers: Product[];
@@ -113,7 +97,7 @@ export function HomeContent({ bestSellers, newArrivals, categories }: HomeConten
           <Stagger className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-14 lg:grid-cols-4">
             {categories.map((cat) => (
               <StaggerItem key={cat.id}>
-                <Link href={`/boutique?category=${cat.id}`} className="group block">
+                <Link href={categoryHref(cat.id)} className="group block">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] bg-sand">
                     <Image
                       src={CATEGORY_IMAGES[cat.id]}

@@ -3,12 +3,14 @@ import { Package, Clock, MapPin, EyeOff } from "lucide-react";
 import { PageIntro } from "@/components/layout/page-intro";
 import { FREE_SHIPPING_THRESHOLD, STATIC_SHIPPING_RATES } from "@/lib/data/catalog";
 import { formatPrice } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Livraison",
+export const metadata: Metadata = pageMetadata({
+  title: "Livraison CBD rapide : expédition le jour même",
   description:
-    "Tarifs et délais de livraison Impact Flower : France, Belgique, Suisse. Livraison offerte dès 70 € en France, colis discret.",
-};
+    "Commande payée avant 14 h expédiée le jour même. Colissimo 48-72 h en France (4,90 €, offerte dès 70 €), Belgique 9,90 €, Suisse 14,90 €. Colis neutre et suivi.",
+  path: "/livraison",
+});
 
 const INFOS = [
   {
@@ -39,7 +41,7 @@ export default function LivraisonPage() {
 
   return (
     <>
-      <PageIntro eyebrow="Aide" title="Livraison">
+      <PageIntro eyebrow="Aide" title="Livraison rapide et discrète">
         Livraison offerte dès {threshold} d&apos;achat. Expédition rapide, colis neutre.
       </PageIntro>
 

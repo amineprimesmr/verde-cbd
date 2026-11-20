@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { PageIntro } from "@/components/layout/page-intro";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Questions fréquentes",
+export const metadata: Metadata = pageMetadata({
+  title: "FAQ CBD : légalité, commande, livraison",
   description:
-    "Légalité du CBD, paiement, livraison et retours : toutes les réponses aux questions fréquentes sur Impact Flower.",
-};
+    "Le CBD est-il légal en France ? Fait-il planer ? Délais et tarifs de livraison, paiement, retours : toutes les réponses aux questions fréquentes sur Impact Flower.",
+  path: "/faq",
+});
 
 const FAQ_GROUPS = [
   {

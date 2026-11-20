@@ -4,6 +4,9 @@ import { OrderConfirmation } from "@/components/shop/order-confirmation";
 import type { Order } from "@/types";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { verifyOrderAccessToken } from "@/lib/order-access";
+import { NOINDEX } from "@/lib/seo";
+
+export const metadata = { title: "Ma commande", robots: NOINDEX };
 
 interface PageProps {
   params: Promise<{ orderNumber: string }>;

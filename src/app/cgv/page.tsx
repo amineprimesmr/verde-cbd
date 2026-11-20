@@ -1,6 +1,13 @@
 import { LegalLayout } from "@/components/layout/legal-layout";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Conditions Générales de Vente" };
+export const metadata: Metadata = pageMetadata({
+  title: "Conditions générales de vente",
+  description:
+    "Conditions générales de vente de la boutique CBD Impact Flower : commande, prix, paiement, livraison, droit de rétractation et responsabilité.",
+  path: "/cgv",
+});
 
 export default function CGVPage() {
   return (

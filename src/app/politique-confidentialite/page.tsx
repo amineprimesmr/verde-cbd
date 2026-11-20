@@ -1,6 +1,13 @@
 import { LegalLayout } from "@/components/layout/legal-layout";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Politique de confidentialité" };
+export const metadata: Metadata = pageMetadata({
+  title: "Politique de confidentialité",
+  description:
+    "Données personnelles collectées par Impact Flower, finalités, durées de conservation et exercice de vos droits.",
+  path: "/politique-confidentialite",
+});
 
 export default function ConfidentialitePage() {
   return (

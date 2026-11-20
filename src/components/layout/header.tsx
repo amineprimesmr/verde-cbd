@@ -11,10 +11,10 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { href: "/boutique", label: "Tout voir" },
-  { href: "/boutique?category=fleurs", label: "Fleurs CBD" },
-  { href: "/boutique?category=resines", label: "Résines" },
-  { href: "/boutique?category=effets-puissants", label: "Effets puissants" },
-  { href: "/boutique?category=accessoires", label: "Accessoires" },
+  { href: "/fleurs-cbd", label: "Fleurs CBD" },
+  { href: "/resine-cbd", label: "Résines" },
+  { href: "/cbd-puissant", label: "Effets puissants" },
+  { href: "/accessoires-cbd", label: "Accessoires" },
 ];
 
 const SECONDARY_LINKS = [

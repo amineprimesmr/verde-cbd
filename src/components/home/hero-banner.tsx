@@ -90,7 +90,7 @@ export function HeroBanner({ src, mobileSrc }: { src?: string; mobileSrc?: strin
             variants={fadeUp}
             className="mt-4 font-display text-[2.4rem] leading-[1.05] sm:text-5xl lg:text-[4rem]"
           >
-            Des fleurs qui ont
+            Des fleurs CBD qui ont
             <br />
             <span className="text-[#8fd18a]">de l&apos;impact.</span>
           </motion.h1>
@@ -101,7 +101,7 @@ export function HeroBanner({ src, mobileSrc }: { src?: string; mobileSrc?: strin
             variants={fadeUp}
             className="mt-5 max-w-md text-[15px] leading-relaxed text-white/85 sm:text-base"
           >
-            De 1 à 10 g, du classique aux effets puissants. Livraison Colissimo offerte dès 70 €.
+            Fleurs et résines CBD de 1 à 10 g, du classique aux effets puissants. Livraison Colissimo offerte dès 70 €.
           </motion.p>
           <motion.div
             custom={0.44}

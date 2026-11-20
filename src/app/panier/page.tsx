@@ -1,9 +1,9 @@
 import { CartContent } from "@/components/shop/cart-content";
 import { getProducts } from "@/lib/data/products";
+import type { Metadata } from "next";
+import { NOINDEX } from "@/lib/seo";
 
-export const metadata = {
-  title: "Panier",
-};
+export const metadata: Metadata = { title: "Panier", robots: NOINDEX };
 
 export default async function PanierPage() {
   const catalog = await getProducts();
