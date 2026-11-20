@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, AtSign } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 
@@ -49,15 +49,6 @@ export function Footer() {
               accessoires — THC inférieur à 0,3&nbsp;%. Livraison France, Belgique, Suisse.
             </p>
             <div className="mt-6 flex gap-2">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-primary-foreground/25 text-primary-foreground/85 hover:border-primary-foreground hover:text-primary-foreground"
-                aria-label="Instagram (nouvel onglet)"
-              >
-                <AtSign className="h-4 w-4" aria-hidden />
-              </a>
               <a
                 href="/contact"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-primary-foreground/25 text-primary-foreground/85 hover:border-primary-foreground hover:text-primary-foreground"

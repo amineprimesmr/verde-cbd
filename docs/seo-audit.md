@@ -107,7 +107,7 @@ Note : Google n'affiche plus le champ de recherche de sitelinks depuis fin 2024 
 - Compte créé avec le compte Google d'Amine, site `https://impactflower.fr/` importé depuis Search Console (vérifié par l'import, accès Search Console en lecture seule). Les 4 autres sites de la Search Console n'ont pas été importés.
 - Sitemap `https://impactflower.fr/sitemap.xml` soumis à la main (l'import ne l'avait pas repris) : statut « Processing » le 20 nov. Revenir sous quelques jours vérifier « Success » et le nombre d'URL découvertes.
 - Les 47 URL du sitemap ont aussi été soumises directement (outil « URL Submission », quota 100 par jour) le 20 nov.
-- Cookies facultatifs de Bing refusés. Bing alimente aussi plusieurs moteurs de réponses IA ; IndexNow est disponible dans le même outil si l'on veut notifier les nouvelles pages automatiquement.
+- Cookies facultatifs de Bing refusés. Bing alimente aussi plusieurs moteurs de réponses IA ; IndexNow est en place : clé publiée dans `public/befdba173edcfd8b8857af0256314f98.txt`, et `npm run indexnow` envoie toutes les URL du sitemap après chaque mise en production.
 
 ### Vercel
 - La redirection `www` → domaine nu (308) est en place dans le code et vérifiée en production ; une redirection au niveau du domaine Vercel serait redondante.
@@ -126,7 +126,7 @@ Note : Google n'affiche plus le champ de recherche de sitelinks depuis fin 2024 
 - Annuaires et comparateurs CBD français sérieux, listes de boutiques CBD.
 - Partenariats avec des blogs ou médias chanvre / CBD (tests produits, interviews de Sylvain sur la sélection des variétés).
 - Presse locale (Rennes, Ille-et-Vilaine) : une entreprise bretonne qui se lance.
-- Profils de marque : Instagram (le lien du pied de page pointe vers `https://instagram.com` générique : mettre le vrai compte), TikTok, Pinterest.
+- Profils de marque : pas encore de compte Instagram ; le lien générique du pied de page a été retiré le 20 nov. À la création des comptes (Instagram, TikTok, Pinterest), ajouter le lien dans le pied de page et `sameAs` dans `organizationJsonLd`.
 - Éviter les achats de liens en masse et les réseaux de blogs (PBN) : pénalité possible.
 
 ### Contenu éditorial (blog ou guides), sans allégation santé
