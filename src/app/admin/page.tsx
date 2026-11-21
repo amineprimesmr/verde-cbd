@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import { expireStalePendingOrders } from "@/lib/order-payment";
 import { formatPrice } from "@/lib/utils";
 import { ORDER_STATUS_LABELS, type OrderStatus } from "@/types";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +18,8 @@ const dateFmt = new Intl.DateTimeFormat("fr-FR", {
 
 export default async function AdminDashboard() {
   const { supabase } = await requireAdmin();
+  const service = getSupabaseAdmin();
+  if (service) await expireStalePendingOrders(service).catch(() => 0);
 
   const now = new Date();
   const startOfMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();

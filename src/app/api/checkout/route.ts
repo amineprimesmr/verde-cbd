@@ -6,6 +6,8 @@ import { priceCartOnServer } from "@/lib/pricing-server";
 import { isShippingCountry } from "@/lib/shipping-countries";
 import { validateCheckoutContact } from "@/app/api/checkout/validation";
 import { sendOrderConfirmationEmail } from "@/lib/emails";
+import { createVivaOrder, isVivaConfigured } from "@/lib/viva";
+import { expireStalePendingOrders } from "@/lib/order-payment";
 import { createOrderAccessToken } from "@/lib/order-access";
 import { isBankTransferConfigured } from "@/lib/bank-details";
 import { COMMERCE_ENABLED } from "@/lib/commerce";
@@ -66,7 +68,7 @@ export async function POST(request: Request) {
     if (payment_method !== "card" && payment_method !== "bank_transfer") {
       return NextResponse.json({ error: "Moyen de paiement invalide" }, { status: 400 });
     }
-    if (payment_method === "card" && !getMollie()) {
+    if (payment_method === "card" && !getMollie() && !isVivaConfigured()) {
       return NextResponse.json(
         { error: "Le paiement par carte est momentanément indisponible." },
         { status: 503 }
@@ -141,6 +143,34 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: persisted.error }, { status: persisted.status });
     }
     const { orderId, admin } = persisted;
+
+    if (payment_method === "card" && isVivaConfigured()) {
+      try {
+        if (admin) await expireStalePendingOrders(admin);
+        const viva = await createVivaOrder({
+          amountCents: totals.total,
+          orderNumber,
+          email,
+          fullName: `${shipping_first_name} ${shipping_last_name}`,
+          phone: shipping_phone,
+          countryCode: country,
+        });
+        if (orderId && admin) {
+          await admin.from("orders").update({ viva_order_code: viva.orderCode }).eq("id", orderId);
+        }
+        return NextResponse.json({ order_number: orderNumber, payment_url: viva.checkoutUrl });
+      } catch (err) {
+        console.error("Viva payment error:", err);
+        if (orderId && admin) await cancelOrder(admin, orderId, lines);
+        return NextResponse.json(
+          {
+            error:
+              "Le service de paiement ne répond pas. Aucun montant n'a été débité, merci de réessayer dans un instant.",
+          },
+          { status: 502 }
+        );
+      }
+    }
 
     if (payment_method === "card") {
       const mollie = getMollie();

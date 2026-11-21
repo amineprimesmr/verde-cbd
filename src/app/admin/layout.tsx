@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { NOINDEX } from "@/lib/seo";
 import { requireAdmin } from "@/lib/admin";
+import { isVivaConfigured } from "@/lib/viva";
 
 export const metadata: Metadata = {
   title: { default: "Administration", template: "%s — Administration" },
@@ -32,12 +33,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </Link>
           ))}
           <a
-            href="https://my.mollie.com/dashboard"
+            href={isVivaConfigured() ? "https://app.vivapayments.com" : "https://my.mollie.com/dashboard"}
             target="_blank"
             rel="noreferrer"
             className="ml-auto shrink-0 rounded-full px-3 py-1.5 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
           >
-            Paiements Mollie ↗
+            {isVivaConfigured() ? "Paiements Viva" : "Paiements Mollie"} ↗
           </a>
         </nav>
       </div>

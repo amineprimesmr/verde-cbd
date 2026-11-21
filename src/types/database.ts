@@ -67,6 +67,7 @@ type OrderRow = {
   payment_method: string;
   payment_status: string;
   mollie_payment_id: string | null;
+  viva_order_code?: string | null;
   subtotal_cents: number;
   shipping_cents: number;
   tax_cents: number;
