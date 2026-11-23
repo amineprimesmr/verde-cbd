@@ -7,6 +7,7 @@ import { isShippingCountry } from "@/lib/shipping-countries";
 import { validateCheckoutContact } from "@/app/api/checkout/validation";
 import { sendOrderConfirmationEmail } from "@/lib/emails";
 import { createVivaOrder, isVivaConfigured } from "@/lib/viva";
+import { createStripeCheckout, isStripeConfigured } from "@/lib/stripe";
 import { expireStalePendingOrders } from "@/lib/order-payment";
 import { createOrderAccessToken } from "@/lib/order-access";
 import { isBankTransferConfigured } from "@/lib/bank-details";
@@ -68,7 +69,7 @@ export async function POST(request: Request) {
     if (payment_method !== "card" && payment_method !== "bank_transfer") {
       return NextResponse.json({ error: "Moyen de paiement invalide" }, { status: 400 });
     }
-    if (payment_method === "card" && !getMollie() && !isVivaConfigured()) {
+    if (payment_method === "card" && !isStripeConfigured() && !getMollie() && !isVivaConfigured()) {
       return NextResponse.json(
         { error: "Le paiement par carte est momentanément indisponible." },
         { status: 503 }
@@ -143,6 +144,35 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: persisted.error }, { status: persisted.status });
     }
     const { orderId, admin } = persisted;
+
+    // Stripe en priorité dès que ses clés sont posées, puis Viva, puis Mollie.
+    if (payment_method === "card" && isStripeConfigured()) {
+      if (!orderId || !admin) {
+        return NextResponse.json({ error: "Le paiement par carte est momentanément indisponible." }, { status: 503 });
+      }
+      try {
+        const stripe = await createStripeCheckout({
+          amountCents: totals.total,
+          orderNumber,
+          orderId,
+          email,
+          successUrl: `${siteUrl}/commande/${orderNumber}?token=${orderToken}`,
+          cancelUrl: `${siteUrl}/panier`,
+        });
+        await admin.from("orders").update({ stripe_session_id: stripe.sessionId }).eq("id", orderId);
+        return NextResponse.json({ order_number: orderNumber, payment_url: stripe.checkoutUrl });
+      } catch (err) {
+        console.error("Stripe payment error:", err);
+        await cancelOrder(admin, orderId, lines);
+        return NextResponse.json(
+          {
+            error:
+              "Le service de paiement ne répond pas. Aucun montant n'a été débité, merci de réessayer dans un instant.",
+          },
+          { status: 502 }
+        );
+      }
+    }
 
     if (payment_method === "card" && isVivaConfigured()) {
       try {

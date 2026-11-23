@@ -1,9 +1,9 @@
-/** Transitions de paiement communes à Mollie et Viva — serveur uniquement. */
+/** Transitions de paiement communes à Mollie, Viva et Stripe — serveur uniquement. */
 import type { AdminClient } from "@/lib/supabase/admin";
 import { restoreStock } from "@/lib/supabase/admin";
 import { sendNewOrderNotificationEmail, sendOrderConfirmationEmail } from "@/lib/emails";
 
-type Match = { column: "mollie_payment_id" | "viva_order_code"; value: string };
+type Match = { column: "mollie_payment_id" | "viva_order_code" | "stripe_session_id"; value: string };
 
 /**
  * Passe la commande en payée puis envoie la confirmation au client et l'alerte
