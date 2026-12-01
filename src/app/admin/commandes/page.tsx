@@ -189,11 +189,6 @@ export default async function AdminCommandesPage({
                 >
                   {paid && (status === "paid" || status === "processing") ? "Préparer et expédier" : "Ouvrir la commande"}
                 </Link>
-                {(order as { label_url?: string | null }).label_url && (
-                  <a href={(order as { label_url?: string | null }).label_url!} target="_blank" rel="noreferrer" className="text-sm text-emerald-700 hover:underline">
-                    Imprimer l&apos;étiquette
-                  </a>
-                )}
               </div>
             </article>
           );

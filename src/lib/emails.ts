@@ -104,7 +104,7 @@ export async function sendNewOrderNotificationEmail(params: {
         <p>Client : ${escapeHtml(params.customerEmail)}</p>
         ${params.notes ? `<p>Note du client : ${escapeHtml(params.notes)}</p>` : ""}
         <p style="margin-top:20px;"><a href="${site}/admin/commandes" style="background:#1f4d2e;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;">Ouvrir le portail admin</a></p>
-        <p style="color:#666;font-size:13px;">Ouvrez la commande dans le portail, créez l'étiquette, imprimez-la et déposez le colis : le client recevra son suivi automatiquement.</p>
+        <p style="color:#666;font-size:13px;">Ouvrez la commande dans le portail, imprimez le bon de préparation, déposez le colis à La Poste puis saisissez le numéro de suivi : le client le reçoit par e-mail.</p>
       </div>
     `,
   });

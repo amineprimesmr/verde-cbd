@@ -4,8 +4,6 @@ import { requireAdmin } from "@/lib/admin";
 import { formatPrice } from "@/lib/utils";
 import { ORDER_STATUS_LABELS, type OrderStatus } from "@/types";
 import { Badge } from "@/components/ui/badge";
-import { isBoxtalConfigured, isBoxtalTestMode, offerLabel, offersFor, TRACKING_STATUS_LABELS } from "@/lib/boxtal";
-import { suggestedWeightKg } from "../shipping-actions";
 import { ShippingPanel } from "./shipping-panel";
 
 export const dynamic = "force-dynamic";
@@ -39,8 +37,6 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
   const o = { ...order, order_items: items ?? [] };
   const status = o.status as OrderStatus;
   const paid = o.payment_status === "paid";
-  const weight = paid ? await suggestedWeightKg(o.id) : 0.5;
-  const offers = offersFor(o.shipping_country).map((x) => ({ code: x.code, label: x.label }));
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
@@ -70,15 +66,6 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
 
       <section className="mt-6 rounded-xl border border-zinc-200 bg-white p-5">
         <h2 className="font-semibold text-zinc-900">Expédition</h2>
-        {o.shipping_offer_code && <p className="mt-1 text-sm text-zinc-600">{offerLabel(o.shipping_offer_code)}</p>}
-        {o.tracking_status && (
-          <p className="mt-2 text-sm">
-            <strong>{TRACKING_STATUS_LABELS[o.tracking_status] ?? o.tracking_status}</strong>
-            {o.tracking_updated_at && (
-              <span className="text-zinc-500"> · mis à jour le {dateFmt.format(new Date(o.tracking_updated_at))}</span>
-            )}
-          </p>
-        )}
         {o.tracking_number && (
           <p className="mt-1 text-sm text-zinc-600">
             Suivi :{" "}
@@ -97,12 +84,6 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
             status={status}
             paid={paid}
             refundable={paid}
-            boxtalReady={isBoxtalConfigured()}
-            testMode={isBoxtalTestMode()}
-            offers={offers}
-            defaultWeight={weight}
-            hasLabel={Boolean(o.boxtal_order_id)}
-            labelUrl={o.label_url ?? null}
           />
         </div>
       </section>

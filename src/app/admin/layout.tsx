@@ -41,14 +41,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           >
             {isVivaConfigured() ? "Paiements Viva" : "Paiements Mollie"} ↗
           </a>
-          <a
-            href="https://shipping.boxtal.com/fr/fr/accueil"
-            target="_blank"
-            rel="noreferrer"
-            className="shrink-0 rounded-full px-3 py-1.5 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
-          >
-            Boxtal ↗
-          </a>
         </nav>
       </div>
       {children}
