@@ -12,7 +12,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const isMinimalLayout =
     pathname.startsWith("/checkout") ||
     pathname.startsWith("/connexion") ||
-    pathname.startsWith("/inscription");
+    pathname.startsWith("/inscription") ||
+    pathname.endsWith("/imprimer");
 
   if (isMinimalLayout) {
     return <MotionConfig reducedMotion="user">{children}</MotionConfig>;

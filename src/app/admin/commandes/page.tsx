@@ -3,7 +3,6 @@ import { requireAdmin } from "@/lib/admin";
 import { formatPrice } from "@/lib/utils";
 import { ORDER_STATUS_LABELS, type OrderStatus } from "@/types";
 import { Badge } from "@/components/ui/badge";
-import { OrderActions } from "./order-actions";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Commandes" };
@@ -96,7 +95,7 @@ export default async function AdminCommandesPage({
       {filter === "non-abouties" && (
         <p className="mt-4 text-sm text-zinc-500">
           Paniers où le client a ouvert le paiement sans le terminer. Rien à expédier ; le stock est remis
-          automatiquement quand Mollie confirme l&apos;échec.
+          automatiquement quand le paiement expire.
         </p>
       )}
 
@@ -114,7 +113,9 @@ export default async function AdminCommandesPage({
             >
               <header className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="font-semibold text-zinc-900">{order.order_number}</p>
+                  <Link href={`/admin/commandes/${order.id}`} className="font-semibold text-zinc-900 hover:text-emerald-700 hover:underline">
+                    {order.order_number}
+                  </Link>
                   <p className="text-sm text-zinc-500">{dateFmt.format(new Date(order.created_at))}</p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -181,8 +182,18 @@ export default async function AdminCommandesPage({
                 </p>
               )}
 
-              <div className="mt-4 border-t border-zinc-100 pt-4">
-                <OrderActions orderId={order.id} status={status} paid={paid} />
+              <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-zinc-100 pt-4">
+                <Link
+                  href={`/admin/commandes/${order.id}`}
+                  className="inline-flex h-10 items-center rounded-md bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800"
+                >
+                  {paid && (status === "paid" || status === "processing") ? "Préparer et expédier" : "Ouvrir la commande"}
+                </Link>
+                {(order as { label_url?: string | null }).label_url && (
+                  <a href={(order as { label_url?: string | null }).label_url!} target="_blank" rel="noreferrer" className="text-sm text-emerald-700 hover:underline">
+                    Imprimer l&apos;étiquette
+                  </a>
+                )}
               </div>
             </article>
           );

@@ -69,6 +69,12 @@ type OrderRow = {
   mollie_payment_id: string | null;
   viva_order_code?: string | null;
   stripe_session_id?: string | null;
+  boxtal_order_id?: string | null;
+  shipping_offer_code?: string | null;
+  label_url?: string | null;
+  tracking_status?: string | null;
+  tracking_updated_at?: string | null;
+  refunded_at?: string | null;
   subtotal_cents: number;
   shipping_cents: number;
   tax_cents: number;

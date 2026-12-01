@@ -104,7 +104,7 @@ export async function sendNewOrderNotificationEmail(params: {
         <p>Client : ${escapeHtml(params.customerEmail)}</p>
         ${params.notes ? `<p>Note du client : ${escapeHtml(params.notes)}</p>` : ""}
         <p style="margin-top:20px;"><a href="${site}/admin/commandes" style="background:#1f4d2e;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;">Ouvrir le portail admin</a></p>
-        <p style="color:#666;font-size:13px;">Après l'envoi du colis, passez la commande en « Expédiée » et ajoutez le numéro de suivi Colissimo.</p>
+        <p style="color:#666;font-size:13px;">Ouvrez la commande dans le portail, créez l'étiquette, imprimez-la et déposez le colis : le client recevra son suivi automatiquement.</p>
       </div>
     `,
   });
@@ -118,6 +118,7 @@ export async function sendShippingEmail(params: {
   orderNumber: string;
   trackingNumber: string;
   trackingUrl: string;
+  carrier?: string;
 }) {
   const resend = getResend();
   if (!resend) return;
@@ -131,9 +132,9 @@ export async function sendShippingEmail(params: {
       <div style="font-family:sans-serif;max-width:480px;margin:0 auto;">
         <h1 style="font-size:20px;">Votre colis est en route</h1>
         <p>Bonjour ${escapeHtml(params.firstName)},</p>
-        <p>Votre commande <strong>${escapeHtml(params.orderNumber)}</strong> vient d'être confiée à Colissimo.</p>
+        <p>Votre commande <strong>${escapeHtml(params.orderNumber)}</strong> vient d'être confiée à ${escapeHtml(params.carrier ?? "Colissimo")}.</p>
         <p>Numéro de suivi : <strong>${escapeHtml(params.trackingNumber)}</strong></p>
-        <p style="margin-top:20px;"><a href="${escapeHtml(params.trackingUrl)}" style="background:#1f4d2e;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;">Suivre mon colis</a></p>
+        ${params.trackingUrl ? `<p style="margin-top:20px;"><a href="${escapeHtml(params.trackingUrl)}" style="background:#1f4d2e;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;">Suivre mon colis</a></p>` : ""}
         <p style="margin-top:24px;color:#666;font-size:13px;">Merci pour votre confiance. Impact Flower</p>
       </div>
     `,
