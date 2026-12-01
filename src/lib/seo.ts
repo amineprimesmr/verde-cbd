@@ -8,7 +8,8 @@ import type { Product, ProductCategory } from "@/types";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://impactflower.fr").replace(/\/$/, "");
 export const SITE_NAME = "Impact Flower";
-export const DEFAULT_OG_IMAGE = "/images/hero/hero-desktop.jpg";
+// Image du best-seller (White Widow) : c'est elle que Google et les réseaux affichent.
+export const DEFAULT_OG_IMAGE = "/images/products/if-fleur-white-widow.jpg";
 
 export function absoluteUrl(path: string): string {
   if (/^https?:\/\//.test(path)) return path;

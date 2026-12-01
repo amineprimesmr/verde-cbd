@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     absoluteTitle: true,
     description: `Fleurs CBD (Amnesia, White Widow, Strawberry…), résines CBD et accessoires dès ${minPerGram(products)}/g. THC ≤ 0,3 %, expédition le jour même avant 14 h, livraison offerte dès 70 €.`,
     path: "/",
-    imageAlt: "Fleurs de CBD Impact Flower",
+    imageAlt: "Fleur CBD White Widow, best-seller Impact Flower",
   });
 }
 
