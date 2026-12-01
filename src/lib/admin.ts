@@ -7,7 +7,7 @@ export async function requireAdmin(redirectTo = "/admin") {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect(`/connexion?redirect=${encodeURIComponent(redirectTo)}`);
+  if (!user) redirect(redirectTo.startsWith("/admin") ? "/connexion/admin" : `/connexion?redirect=${encodeURIComponent(redirectTo)}`);
 
   const { data: profile } = await supabase
     .from("profiles")

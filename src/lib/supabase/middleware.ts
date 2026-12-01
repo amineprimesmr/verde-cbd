@@ -37,8 +37,8 @@ export async function updateSession(request: NextRequest) {
   if (isAdminRoute) {
     if (!user) {
       const url = request.nextUrl.clone();
-      url.pathname = "/connexion";
-      url.searchParams.set("redirect", request.nextUrl.pathname);
+      url.pathname = "/connexion/admin";
+      url.search = "";
       return NextResponse.redirect(url);
     }
 
@@ -57,7 +57,7 @@ export async function updateSession(request: NextRequest) {
 
   if (isAuthRoute && user) {
     const url = request.nextUrl.clone();
-    url.pathname = "/compte";
+    url.pathname = request.nextUrl.pathname === "/connexion/admin" ? "/admin" : "/compte";
     return NextResponse.redirect(url);
   }
 
